@@ -1,0 +1,2762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    /* Runs before first paint: marks the page as scripted and restores the
+       remembered sidebar state and reader text size so neither flashes. */
+    (function (d) {
+      d.classList.add("js");
+      try { if (localStorage.getItem("tb-toc-collapsed") === "1") d.classList.add("toc-collapsed"); } catch (e) {}
+      try {
+        var s = parseFloat(localStorage.getItem("tb-reader-scale"));
+        if (s >= 0.8 && s <= 1.6) d.style.setProperty("--reader-scale", String(s));
+      } catch (e) {}
+    })(document.documentElement);
+  </script>
+  <title>Introduction — Interactive Lessons</title>
+  <meta name="description" content="Interactive Lessons for Calculus III (MATH V21C) at Ventura College.">
+  <meta name="author" content="Michael McCain, Ventura College">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="./assets/theme.css">
+  <link rel="stylesheet" href="./assets/katex.min.css">
+  <link rel="stylesheet" href="./assets/textbook.css">
+  <link rel="stylesheet" href="./assets/generated-layout.css">
+  <link rel="stylesheet" href="./assets/questions.css">
+  <link rel="stylesheet" href="./assets/search.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  
+  <div class="preview-banner" role="note">
+    <strong class="preview-banner__tag">Latest preview</strong>
+    <span>built Sat Dec 5, 2:08 AM PT · 4abb720</span>
+    <a href="./figure-gallery.html">Figure gallery</a>
+    <a href="https://michalemccain.github.io/Calculus-III/">Live book</a>
+    <span class="preview-banner__whats-new">What&#39;s new: Add search: a magnifier or / opens a dialog that jumps to any term, theorem, or example, with equations.</span>
+  </div>
+  
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <div class="site-header__start">
+        <button type="button" class="toc-toggle" data-toc-toggle aria-expanded="false" aria-controls="toc" aria-label="Show navigation">
+          <span class="toc-toggle__icon" aria-hidden="true"></span>
+          Contents
+        </button>
+        <a class="site-title" href="./index.html">
+          <span class="site-title__book">Interactive Lessons</span>
+          <span class="site-title__sub">Calculus III · MATH V21C</span>
+        </a>
+      </div>
+      <div class="site-header__end">
+      <p class="site-byline">Michael McCain, Ventura College</p>
+      <button type="button" class="search-toggle" data-search-open aria-haspopup="dialog" aria-controls="search" aria-label="Search" title="Search (press /)">
+        <svg class="search-toggle__icon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12.7 12.7 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <div class="text-size" data-text-size>
+        <button type="button" class="text-size__toggle" data-text-size-toggle aria-expanded="false" aria-controls="text-size-popover" aria-haspopup="dialog" aria-label="Text size">
+          <span class="text-size__aa" aria-hidden="true">Aa</span>
+        </button>
+        <div class="text-size__popover" id="text-size-popover" hidden data-text-size-popover role="dialog" aria-label="Text size">
+          <div class="text-size__row">
+            <button type="button" class="text-size__btn" data-text-size-dec aria-label="Decrease text size">A−</button>
+            <span class="text-size__value" data-text-size-value>100%</span>
+            <button type="button" class="text-size__btn" data-text-size-inc aria-label="Increase text size">A+</button>
+          </div>
+          <button type="button" class="text-size__reset" data-text-size-reset>Reset</button>
+        </div>
+      </div>
+      
+      <nav class="toolbar-nav" aria-label="Previous and next subsection">
+        
+        <a class="toolbar-nav__btn" href="./05-02-06-section-exercises.html" aria-label="Previous subsection: Section 5.2 Exercises">‹</a>
+        
+        
+        <a class="toolbar-nav__btn" href="./05-03-01-polar-rectangular-regions-of-integration.html" aria-label="Next subsection: 5.3.1 Polar Rectangular Regions of Integration">›</a>
+        
+      </nav>
+      
+      </div>
+    </div>
+  </header>
+
+  <div class="toc-backdrop" data-toc-backdrop hidden></div>
+
+  <div class="layout">
+    <aside id="toc" class="toc toc--b" aria-label="Table of contents">
+      <div class="toc__head">
+        <h2 class="toc__heading">Contents</h2>
+        <div class="toc__head-actions">
+          <button type="button" class="toc__expand-all" data-toc-expand-all>
+            Expand all
+          </button>
+          <button type="button" class="toc-close" data-toc-close>
+            Close contents
+          </button>
+        </div>
+      </div>
+      <nav class="toc__nav">
+        <ol class="toc__chapters">
+          
+          <li class="toc__chapter">
+            <span class="toc__chapter-link toc__chapter-label">
+              <span class="toc__kicker">Chapter 1</span>
+              <span class="toc__name">Parametric Equations and Polar Coordinates</span>
+            </span>
+            <ol class="toc__sections">
+              
+              
+              <li class="toc__section" data-toc-section="1.1">
+                
+                <button type="button" class="toc__section-toggle" data-toc-section-toggle aria-expanded="false" aria-controls="toc-subs-1-1">
+                  <span class="toc__section-num">1.1</span>
+                  <span class="toc__section-label">Parametric Equations</span>
+                  <span class="tag tag--draft">Draft</span>
+                  <span class="toc__section-arrow" aria-hidden="true">
+                    <svg class="toc__section-chevron" viewBox="0 0 10 10" focusable="false">
+                      <path d="M3.25 1.75 L7.5 5 L3.25 8.25"/>
+                    </svg>
+                  </span>
+                </button>
+                <div class="toc__subsections-wrap" id="toc-subs-1-1" inert>
+                  <ol class="toc__subsections">
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./01-01-00-introduction.html">
+                        <span class="toc__sub-num"></span>
+                        <span class="toc__sub-title">Introduction</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./01-01-01-parametric-equations-and-their-graphs.html">
+                        <span class="toc__sub-num">1.1.1</span>
+                        <span class="toc__sub-title">Parametric Equations and Their Graphs</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./01-01-02-eliminating-the-parameter.html">
+                        <span class="toc__sub-num">1.1.2</span>
+                        <span class="toc__sub-title">Eliminating the Parameter</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./01-01-03-cycloids-and-other-parametric-curves.html">
+                        <span class="toc__sub-num">1.1.3</span>
+                        <span class="toc__sub-title">Cycloids and Other Parametric Curves</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link toc__sub-link--exercises" href="./01-01-04-section-exercises.html">
+                        
+                        <span class="toc__sub-title">Section 1.1 Exercises</span>
+                      </a>
+                    </li>
+                    
+                  </ol>
+                </div>
+                
+              </li>
+              
+              
+              <li class="toc__section" data-toc-section="1.2">
+                
+                <button type="button" class="toc__section-toggle" data-toc-section-toggle aria-expanded="false" aria-controls="toc-subs-1-2">
+                  <span class="toc__section-num">1.2</span>
+                  <span class="toc__section-label">Calculus of Parametric Curves</span>
+                  <span class="tag tag--draft">Draft</span>
+                  <span class="toc__section-arrow" aria-hidden="true">
+                    <svg class="toc__section-chevron" viewBox="0 0 10 10" focusable="false">
+                      <path d="M3.25 1.75 L7.5 5 L3.25 8.25"/>
+                    </svg>
+                  </span>
+                </button>
+                <div class="toc__subsections-wrap" id="toc-subs-1-2" inert>
+                  <ol class="toc__subsections">
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./01-02-00-introduction.html">
+                        <span class="toc__sub-num"></span>
+                        <span class="toc__sub-title">Introduction</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./01-02-01-derivatives-of-parametric-equations.html">
+                        <span class="toc__sub-num">1.2.1</span>
+                        <span class="toc__sub-title">Derivatives of Parametric Equations</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./01-02-02-second-order-derivatives.html">
+                        <span class="toc__sub-num">1.2.2</span>
+                        <span class="toc__sub-title">Second-Order Derivatives</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./01-02-03-integrals-involving-parametric-equations.html">
+                        <span class="toc__sub-num">1.2.3</span>
+                        <span class="toc__sub-title">Integrals Involving Parametric Equations</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./01-02-04-arc-length-of-a-parametric-curve.html">
+                        <span class="toc__sub-num">1.2.4</span>
+                        <span class="toc__sub-title">Arc Length of a Parametric Curve</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./01-02-05-surface-area-generated-by-a-parametric-curve.html">
+                        <span class="toc__sub-num">1.2.5</span>
+                        <span class="toc__sub-title">Surface Area Generated by a Parametric Curve</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link toc__sub-link--exercises" href="./01-02-06-section-exercises.html">
+                        
+                        <span class="toc__sub-title">Section 1.2 Exercises</span>
+                      </a>
+                    </li>
+                    
+                  </ol>
+                </div>
+                
+              </li>
+              
+              
+              <li class="toc__section" data-toc-section="1.3">
+                
+                <button type="button" class="toc__section-toggle" data-toc-section-toggle aria-expanded="false" aria-controls="toc-subs-1-3">
+                  <span class="toc__section-num">1.3</span>
+                  <span class="toc__section-label">Polar Coordinates</span>
+                  <span class="tag tag--draft">Draft</span>
+                  <span class="toc__section-arrow" aria-hidden="true">
+                    <svg class="toc__section-chevron" viewBox="0 0 10 10" focusable="false">
+                      <path d="M3.25 1.75 L7.5 5 L3.25 8.25"/>
+                    </svg>
+                  </span>
+                </button>
+                <div class="toc__subsections-wrap" id="toc-subs-1-3" inert>
+                  <ol class="toc__subsections">
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./01-03-00-introduction.html">
+                        <span class="toc__sub-num"></span>
+                        <span class="toc__sub-title">Introduction</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./01-03-01-defining-polar-coordinates.html">
+                        <span class="toc__sub-num">1.3.1</span>
+                        <span class="toc__sub-title">Defining Polar Coordinates</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./01-03-02-polar-curves.html">
+                        <span class="toc__sub-num">1.3.2</span>
+                        <span class="toc__sub-title">Polar Curves</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./01-03-03-symmetry-in-polar-coordinates.html">
+                        <span class="toc__sub-num">1.3.3</span>
+                        <span class="toc__sub-title">Symmetry in Polar Coordinates</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link toc__sub-link--exercises" href="./01-03-04-section-exercises.html">
+                        
+                        <span class="toc__sub-title">Section 1.3 Exercises</span>
+                      </a>
+                    </li>
+                    
+                  </ol>
+                </div>
+                
+              </li>
+              
+              
+              <li class="toc__section" data-toc-section="1.4">
+                
+                <button type="button" class="toc__section-toggle" data-toc-section-toggle aria-expanded="false" aria-controls="toc-subs-1-4">
+                  <span class="toc__section-num">1.4</span>
+                  <span class="toc__section-label">Area and Arc Length in Polar Coordinates</span>
+                  <span class="tag tag--draft">Draft</span>
+                  <span class="toc__section-arrow" aria-hidden="true">
+                    <svg class="toc__section-chevron" viewBox="0 0 10 10" focusable="false">
+                      <path d="M3.25 1.75 L7.5 5 L3.25 8.25"/>
+                    </svg>
+                  </span>
+                </button>
+                <div class="toc__subsections-wrap" id="toc-subs-1-4" inert>
+                  <ol class="toc__subsections">
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./01-04-00-introduction.html">
+                        <span class="toc__sub-num"></span>
+                        <span class="toc__sub-title">Introduction</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./01-04-01-areas-of-regions-bounded-by-polar-curves.html">
+                        <span class="toc__sub-num">1.4.1</span>
+                        <span class="toc__sub-title">Areas of Regions Bounded by Polar Curves</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./01-04-02-arc-length-in-polar-curves.html">
+                        <span class="toc__sub-num">1.4.2</span>
+                        <span class="toc__sub-title">Arc Length in Polar Curves</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link toc__sub-link--exercises" href="./01-04-03-section-exercises.html">
+                        
+                        <span class="toc__sub-title">Section 1.4 Exercises</span>
+                      </a>
+                    </li>
+                    
+                  </ol>
+                </div>
+                
+              </li>
+              
+              
+              <li class="toc__section" data-toc-section="1.5">
+                
+                <button type="button" class="toc__section-toggle" data-toc-section-toggle aria-expanded="false" aria-controls="toc-subs-1-5">
+                  <span class="toc__section-num">1.5</span>
+                  <span class="toc__section-label">Conic Sections</span>
+                  <span class="tag tag--draft">Draft</span>
+                  <span class="toc__section-arrow" aria-hidden="true">
+                    <svg class="toc__section-chevron" viewBox="0 0 10 10" focusable="false">
+                      <path d="M3.25 1.75 L7.5 5 L3.25 8.25"/>
+                    </svg>
+                  </span>
+                </button>
+                <div class="toc__subsections-wrap" id="toc-subs-1-5" inert>
+                  <ol class="toc__subsections">
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./01-05-00-introduction.html">
+                        <span class="toc__sub-num"></span>
+                        <span class="toc__sub-title">Introduction</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./01-05-01-parabolas.html">
+                        <span class="toc__sub-num">1.5.1</span>
+                        <span class="toc__sub-title">Parabolas</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./01-05-02-ellipses.html">
+                        <span class="toc__sub-num">1.5.2</span>
+                        <span class="toc__sub-title">Ellipses</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./01-05-03-hyperbolas.html">
+                        <span class="toc__sub-num">1.5.3</span>
+                        <span class="toc__sub-title">Hyperbolas</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./01-05-04-eccentricity-and-directrix.html">
+                        <span class="toc__sub-num">1.5.4</span>
+                        <span class="toc__sub-title">Eccentricity and Directrix</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./01-05-05-polar-equations-of-conic-sections.html">
+                        <span class="toc__sub-num">1.5.5</span>
+                        <span class="toc__sub-title">Polar Equations of Conic Sections</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./01-05-06-general-equations-of-degree-two.html">
+                        <span class="toc__sub-num">1.5.6</span>
+                        <span class="toc__sub-title">General Equations of Degree Two</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link toc__sub-link--exercises" href="./01-05-07-section-exercises.html">
+                        
+                        <span class="toc__sub-title">Section 1.5 Exercises</span>
+                      </a>
+                    </li>
+                    
+                  </ol>
+                </div>
+                
+              </li>
+              
+            </ol>
+          </li>
+          
+          <li class="toc__chapter">
+            <span class="toc__chapter-link toc__chapter-label">
+              <span class="toc__kicker">Chapter 2</span>
+              <span class="toc__name">Vectors in Space</span>
+            </span>
+            <ol class="toc__sections">
+              
+              
+              <li class="toc__section" data-toc-section="2.1">
+                
+                <button type="button" class="toc__section-toggle" data-toc-section-toggle aria-expanded="false" aria-controls="toc-subs-2-1">
+                  <span class="toc__section-num">2.1</span>
+                  <span class="toc__section-label">Vectors in the Plane</span>
+                  <span class="tag tag--draft">Draft</span>
+                  <span class="toc__section-arrow" aria-hidden="true">
+                    <svg class="toc__section-chevron" viewBox="0 0 10 10" focusable="false">
+                      <path d="M3.25 1.75 L7.5 5 L3.25 8.25"/>
+                    </svg>
+                  </span>
+                </button>
+                <div class="toc__subsections-wrap" id="toc-subs-2-1" inert>
+                  <ol class="toc__subsections">
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./02-01-00-introduction.html">
+                        <span class="toc__sub-num"></span>
+                        <span class="toc__sub-title">Introduction</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./02-01-01-vector-representation.html">
+                        <span class="toc__sub-num">2.1.1</span>
+                        <span class="toc__sub-title">Vector Representation</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./02-01-02-combining-vectors.html">
+                        <span class="toc__sub-num">2.1.2</span>
+                        <span class="toc__sub-title">Combining Vectors</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./02-01-03-vector-components.html">
+                        <span class="toc__sub-num">2.1.3</span>
+                        <span class="toc__sub-title">Vector Components</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./02-01-04-unit-vectors.html">
+                        <span class="toc__sub-num">2.1.4</span>
+                        <span class="toc__sub-title">Unit Vectors</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./02-01-05-applications-of-vectors.html">
+                        <span class="toc__sub-num">2.1.5</span>
+                        <span class="toc__sub-title">Applications of Vectors</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link toc__sub-link--exercises" href="./02-01-06-section-exercises.html">
+                        
+                        <span class="toc__sub-title">Section 2.1 Exercises</span>
+                      </a>
+                    </li>
+                    
+                  </ol>
+                </div>
+                
+              </li>
+              
+              
+              <li class="toc__section" data-toc-section="2.2">
+                
+                <button type="button" class="toc__section-toggle" data-toc-section-toggle aria-expanded="false" aria-controls="toc-subs-2-2">
+                  <span class="toc__section-num">2.2</span>
+                  <span class="toc__section-label">Vectors in Three Dimensions</span>
+                  <span class="tag tag--draft">Draft</span>
+                  <span class="toc__section-arrow" aria-hidden="true">
+                    <svg class="toc__section-chevron" viewBox="0 0 10 10" focusable="false">
+                      <path d="M3.25 1.75 L7.5 5 L3.25 8.25"/>
+                    </svg>
+                  </span>
+                </button>
+                <div class="toc__subsections-wrap" id="toc-subs-2-2" inert>
+                  <ol class="toc__subsections">
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./02-02-00-introduction.html">
+                        <span class="toc__sub-num"></span>
+                        <span class="toc__sub-title">Introduction</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./02-02-01-three-dimensional-coordinate-systems.html">
+                        <span class="toc__sub-num">2.2.1</span>
+                        <span class="toc__sub-title">Three-Dimensional Coordinate Systems</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./02-02-02-writing-equations-in-r3.html">
+                        <span class="toc__sub-num">2.2.2</span>
+                        <span class="toc__sub-title">Writing Equations in ℝ³</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./02-02-03-working-with-vectors-in-r3.html">
+                        <span class="toc__sub-num">2.2.3</span>
+                        <span class="toc__sub-title">Working with Vectors in ℝ³</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link toc__sub-link--exercises" href="./02-02-04-section-exercises.html">
+                        
+                        <span class="toc__sub-title">Section 2.2 Exercises</span>
+                      </a>
+                    </li>
+                    
+                  </ol>
+                </div>
+                
+              </li>
+              
+              
+              <li class="toc__section" data-toc-section="2.3">
+                
+                <button type="button" class="toc__section-toggle" data-toc-section-toggle aria-expanded="false" aria-controls="toc-subs-2-3">
+                  <span class="toc__section-num">2.3</span>
+                  <span class="toc__section-label">The Dot Product</span>
+                  <span class="tag tag--draft">Draft</span>
+                  <span class="toc__section-arrow" aria-hidden="true">
+                    <svg class="toc__section-chevron" viewBox="0 0 10 10" focusable="false">
+                      <path d="M3.25 1.75 L7.5 5 L3.25 8.25"/>
+                    </svg>
+                  </span>
+                </button>
+                <div class="toc__subsections-wrap" id="toc-subs-2-3" inert>
+                  <ol class="toc__subsections">
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./02-03-00-introduction.html">
+                        <span class="toc__sub-num"></span>
+                        <span class="toc__sub-title">Introduction</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./02-03-01-the-dot-product-and-its-properties.html">
+                        <span class="toc__sub-num">2.3.1</span>
+                        <span class="toc__sub-title">The Dot Product and Its Properties</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./02-03-02-using-the-dot-product-to-find-the-angle-between-two-vectors.html">
+                        <span class="toc__sub-num">2.3.2</span>
+                        <span class="toc__sub-title">Using the Dot Product to Find the Angle between Two Vectors</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./02-03-03-projections.html">
+                        <span class="toc__sub-num">2.3.3</span>
+                        <span class="toc__sub-title">Projections</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./02-03-04-work.html">
+                        <span class="toc__sub-num">2.3.4</span>
+                        <span class="toc__sub-title">Work</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link toc__sub-link--exercises" href="./02-03-05-section-exercises.html">
+                        
+                        <span class="toc__sub-title">Section 2.3 Exercises</span>
+                      </a>
+                    </li>
+                    
+                  </ol>
+                </div>
+                
+              </li>
+              
+              
+              <li class="toc__section" data-toc-section="2.4">
+                
+                <button type="button" class="toc__section-toggle" data-toc-section-toggle aria-expanded="false" aria-controls="toc-subs-2-4">
+                  <span class="toc__section-num">2.4</span>
+                  <span class="toc__section-label">The Cross Product</span>
+                  <span class="tag tag--draft">Draft</span>
+                  <span class="toc__section-arrow" aria-hidden="true">
+                    <svg class="toc__section-chevron" viewBox="0 0 10 10" focusable="false">
+                      <path d="M3.25 1.75 L7.5 5 L3.25 8.25"/>
+                    </svg>
+                  </span>
+                </button>
+                <div class="toc__subsections-wrap" id="toc-subs-2-4" inert>
+                  <ol class="toc__subsections">
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./02-04-00-introduction.html">
+                        <span class="toc__sub-num"></span>
+                        <span class="toc__sub-title">Introduction</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./02-04-01-the-cross-product-and-its-properties.html">
+                        <span class="toc__sub-num">2.4.1</span>
+                        <span class="toc__sub-title">The Cross Product and Its Properties</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./02-04-02-determinants-and-the-cross-product.html">
+                        <span class="toc__sub-num">2.4.2</span>
+                        <span class="toc__sub-title">Determinants and the Cross Product</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./02-04-03-using-the-cross-product.html">
+                        <span class="toc__sub-num">2.4.3</span>
+                        <span class="toc__sub-title">Using the Cross Product</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./02-04-04-the-triple-scalar-product.html">
+                        <span class="toc__sub-num">2.4.4</span>
+                        <span class="toc__sub-title">The Triple Scalar Product</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./02-04-05-applications-of-the-cross-product.html">
+                        <span class="toc__sub-num">2.4.5</span>
+                        <span class="toc__sub-title">Applications of the Cross Product</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link toc__sub-link--exercises" href="./02-04-06-section-exercises.html">
+                        
+                        <span class="toc__sub-title">Section 2.4 Exercises</span>
+                      </a>
+                    </li>
+                    
+                  </ol>
+                </div>
+                
+              </li>
+              
+              
+              <li class="toc__section" data-toc-section="2.5">
+                
+                <button type="button" class="toc__section-toggle" data-toc-section-toggle aria-expanded="false" aria-controls="toc-subs-2-5">
+                  <span class="toc__section-num">2.5</span>
+                  <span class="toc__section-label">Equations of Lines and Planes in Space</span>
+                  <span class="tag tag--draft">Draft</span>
+                  <span class="toc__section-arrow" aria-hidden="true">
+                    <svg class="toc__section-chevron" viewBox="0 0 10 10" focusable="false">
+                      <path d="M3.25 1.75 L7.5 5 L3.25 8.25"/>
+                    </svg>
+                  </span>
+                </button>
+                <div class="toc__subsections-wrap" id="toc-subs-2-5" inert>
+                  <ol class="toc__subsections">
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./02-05-00-introduction.html">
+                        <span class="toc__sub-num"></span>
+                        <span class="toc__sub-title">Introduction</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./02-05-01-equations-for-a-line-in-space.html">
+                        <span class="toc__sub-num">2.5.1</span>
+                        <span class="toc__sub-title">Equations for a Line in Space</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./02-05-02-distance-between-a-point-and-a-line.html">
+                        <span class="toc__sub-num">2.5.2</span>
+                        <span class="toc__sub-title">Distance between a Point and a Line</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./02-05-03-relationships-between-lines.html">
+                        <span class="toc__sub-num">2.5.3</span>
+                        <span class="toc__sub-title">Relationships between Lines</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./02-05-04-equations-for-a-plane.html">
+                        <span class="toc__sub-num">2.5.4</span>
+                        <span class="toc__sub-title">Equations for a Plane</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./02-05-05-parallel-and-intersecting-planes.html">
+                        <span class="toc__sub-num">2.5.5</span>
+                        <span class="toc__sub-title">Parallel and Intersecting Planes</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link toc__sub-link--exercises" href="./02-05-06-section-exercises.html">
+                        
+                        <span class="toc__sub-title">Section 2.5 Exercises</span>
+                      </a>
+                    </li>
+                    
+                  </ol>
+                </div>
+                
+              </li>
+              
+              
+              <li class="toc__section" data-toc-section="2.6">
+                
+                <button type="button" class="toc__section-toggle" data-toc-section-toggle aria-expanded="false" aria-controls="toc-subs-2-6">
+                  <span class="toc__section-num">2.6</span>
+                  <span class="toc__section-label">Quadric Surfaces</span>
+                  <span class="tag tag--draft">Draft</span>
+                  <span class="toc__section-arrow" aria-hidden="true">
+                    <svg class="toc__section-chevron" viewBox="0 0 10 10" focusable="false">
+                      <path d="M3.25 1.75 L7.5 5 L3.25 8.25"/>
+                    </svg>
+                  </span>
+                </button>
+                <div class="toc__subsections-wrap" id="toc-subs-2-6" inert>
+                  <ol class="toc__subsections">
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./02-06-00-introduction.html">
+                        <span class="toc__sub-num"></span>
+                        <span class="toc__sub-title">Introduction</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./02-06-01-identifying-cylinders.html">
+                        <span class="toc__sub-num">2.6.1</span>
+                        <span class="toc__sub-title">Identifying Cylinders</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./02-06-02-quadric-surfaces.html">
+                        <span class="toc__sub-num">2.6.2</span>
+                        <span class="toc__sub-title">Quadric Surfaces</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link toc__sub-link--exercises" href="./02-06-03-section-exercises.html">
+                        
+                        <span class="toc__sub-title">Section 2.6 Exercises</span>
+                      </a>
+                    </li>
+                    
+                  </ol>
+                </div>
+                
+              </li>
+              
+              
+              <li class="toc__section" data-toc-section="2.7">
+                
+                <button type="button" class="toc__section-toggle" data-toc-section-toggle aria-expanded="false" aria-controls="toc-subs-2-7">
+                  <span class="toc__section-num">2.7</span>
+                  <span class="toc__section-label">Cylindrical and Spherical Coordinates</span>
+                  <span class="tag tag--draft">Draft</span>
+                  <span class="toc__section-arrow" aria-hidden="true">
+                    <svg class="toc__section-chevron" viewBox="0 0 10 10" focusable="false">
+                      <path d="M3.25 1.75 L7.5 5 L3.25 8.25"/>
+                    </svg>
+                  </span>
+                </button>
+                <div class="toc__subsections-wrap" id="toc-subs-2-7" inert>
+                  <ol class="toc__subsections">
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./02-07-00-introduction.html">
+                        <span class="toc__sub-num"></span>
+                        <span class="toc__sub-title">Introduction</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./02-07-01-cylindrical-coordinates.html">
+                        <span class="toc__sub-num">2.7.1</span>
+                        <span class="toc__sub-title">Cylindrical Coordinates</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./02-07-02-spherical-coordinates.html">
+                        <span class="toc__sub-num">2.7.2</span>
+                        <span class="toc__sub-title">Spherical Coordinates</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link toc__sub-link--exercises" href="./02-07-03-section-exercises.html">
+                        
+                        <span class="toc__sub-title">Section 2.7 Exercises</span>
+                      </a>
+                    </li>
+                    
+                  </ol>
+                </div>
+                
+              </li>
+              
+            </ol>
+          </li>
+          
+          <li class="toc__chapter">
+            <span class="toc__chapter-link toc__chapter-label">
+              <span class="toc__kicker">Chapter 3</span>
+              <span class="toc__name">Vector-Valued Functions</span>
+            </span>
+            <ol class="toc__sections">
+              
+              
+              <li class="toc__section" data-toc-section="3.1">
+                
+                <button type="button" class="toc__section-toggle" data-toc-section-toggle aria-expanded="false" aria-controls="toc-subs-3-1">
+                  <span class="toc__section-num">3.1</span>
+                  <span class="toc__section-label">Vector-Valued Functions and Space Curves</span>
+                  <span class="tag tag--draft">Draft</span>
+                  <span class="toc__section-arrow" aria-hidden="true">
+                    <svg class="toc__section-chevron" viewBox="0 0 10 10" focusable="false">
+                      <path d="M3.25 1.75 L7.5 5 L3.25 8.25"/>
+                    </svg>
+                  </span>
+                </button>
+                <div class="toc__subsections-wrap" id="toc-subs-3-1" inert>
+                  <ol class="toc__subsections">
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./03-01-00-introduction.html">
+                        <span class="toc__sub-num"></span>
+                        <span class="toc__sub-title">Introduction</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./03-01-01-definition-of-a-vector-valued-function.html">
+                        <span class="toc__sub-num">3.1.1</span>
+                        <span class="toc__sub-title">Definition of a Vector-Valued Function</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./03-01-02-graphing-vector-valued-functions.html">
+                        <span class="toc__sub-num">3.1.2</span>
+                        <span class="toc__sub-title">Graphing Vector-Valued Functions</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./03-01-03-limits-and-continuity-of-a-vector-valued-function.html">
+                        <span class="toc__sub-num">3.1.3</span>
+                        <span class="toc__sub-title">Limits and Continuity of a Vector-Valued Function</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link toc__sub-link--exercises" href="./03-01-04-section-exercises.html">
+                        
+                        <span class="toc__sub-title">Section 3.1 Exercises</span>
+                      </a>
+                    </li>
+                    
+                  </ol>
+                </div>
+                
+              </li>
+              
+              
+              <li class="toc__section" data-toc-section="3.2">
+                
+                <button type="button" class="toc__section-toggle" data-toc-section-toggle aria-expanded="false" aria-controls="toc-subs-3-2">
+                  <span class="toc__section-num">3.2</span>
+                  <span class="toc__section-label">Calculus of Vector-Valued Functions</span>
+                  <span class="tag tag--draft">Draft</span>
+                  <span class="toc__section-arrow" aria-hidden="true">
+                    <svg class="toc__section-chevron" viewBox="0 0 10 10" focusable="false">
+                      <path d="M3.25 1.75 L7.5 5 L3.25 8.25"/>
+                    </svg>
+                  </span>
+                </button>
+                <div class="toc__subsections-wrap" id="toc-subs-3-2" inert>
+                  <ol class="toc__subsections">
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./03-02-00-introduction.html">
+                        <span class="toc__sub-num"></span>
+                        <span class="toc__sub-title">Introduction</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./03-02-01-derivatives-of-vector-valued-functions.html">
+                        <span class="toc__sub-num">3.2.1</span>
+                        <span class="toc__sub-title">Derivatives of Vector-Valued Functions</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./03-02-02-tangent-vectors-and-unit-tangent-vectors.html">
+                        <span class="toc__sub-num">3.2.2</span>
+                        <span class="toc__sub-title">Tangent Vectors and Unit Tangent Vectors</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./03-02-03-integrals-of-vector-valued-functions.html">
+                        <span class="toc__sub-num">3.2.3</span>
+                        <span class="toc__sub-title">Integrals of Vector-Valued Functions</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link toc__sub-link--exercises" href="./03-02-04-section-exercises.html">
+                        
+                        <span class="toc__sub-title">Section 3.2 Exercises</span>
+                      </a>
+                    </li>
+                    
+                  </ol>
+                </div>
+                
+              </li>
+              
+              
+              <li class="toc__section" data-toc-section="3.3">
+                
+                <button type="button" class="toc__section-toggle" data-toc-section-toggle aria-expanded="false" aria-controls="toc-subs-3-3">
+                  <span class="toc__section-num">3.3</span>
+                  <span class="toc__section-label">Arc Length and Curvature</span>
+                  <span class="tag tag--draft">Draft</span>
+                  <span class="toc__section-arrow" aria-hidden="true">
+                    <svg class="toc__section-chevron" viewBox="0 0 10 10" focusable="false">
+                      <path d="M3.25 1.75 L7.5 5 L3.25 8.25"/>
+                    </svg>
+                  </span>
+                </button>
+                <div class="toc__subsections-wrap" id="toc-subs-3-3" inert>
+                  <ol class="toc__subsections">
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./03-03-00-introduction.html">
+                        <span class="toc__sub-num"></span>
+                        <span class="toc__sub-title">Introduction</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./03-03-01-arc-length-for-vector-functions.html">
+                        <span class="toc__sub-num">3.3.1</span>
+                        <span class="toc__sub-title">Arc Length for Vector Functions</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./03-03-02-arc-length-parameterization.html">
+                        <span class="toc__sub-num">3.3.2</span>
+                        <span class="toc__sub-title">Arc-Length Parameterization</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./03-03-03-curvature.html">
+                        <span class="toc__sub-num">3.3.3</span>
+                        <span class="toc__sub-title">Curvature</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./03-03-04-the-normal-and-binormal-vectors.html">
+                        <span class="toc__sub-num">3.3.4</span>
+                        <span class="toc__sub-title">The Normal and Binormal Vectors</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link toc__sub-link--exercises" href="./03-03-05-section-exercises.html">
+                        
+                        <span class="toc__sub-title">Section 3.3 Exercises</span>
+                      </a>
+                    </li>
+                    
+                  </ol>
+                </div>
+                
+              </li>
+              
+              
+              <li class="toc__section" data-toc-section="3.4">
+                
+                <button type="button" class="toc__section-toggle" data-toc-section-toggle aria-expanded="false" aria-controls="toc-subs-3-4">
+                  <span class="toc__section-num">3.4</span>
+                  <span class="toc__section-label">Motion in Space</span>
+                  <span class="tag tag--draft">Draft</span>
+                  <span class="toc__section-arrow" aria-hidden="true">
+                    <svg class="toc__section-chevron" viewBox="0 0 10 10" focusable="false">
+                      <path d="M3.25 1.75 L7.5 5 L3.25 8.25"/>
+                    </svg>
+                  </span>
+                </button>
+                <div class="toc__subsections-wrap" id="toc-subs-3-4" inert>
+                  <ol class="toc__subsections">
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./03-04-00-introduction.html">
+                        <span class="toc__sub-num"></span>
+                        <span class="toc__sub-title">Introduction</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./03-04-01-motion-vectors-in-the-plane-and-in-space.html">
+                        <span class="toc__sub-num">3.4.1</span>
+                        <span class="toc__sub-title">Motion Vectors in the Plane and in Space</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./03-04-02-components-of-the-acceleration-vector.html">
+                        <span class="toc__sub-num">3.4.2</span>
+                        <span class="toc__sub-title">Components of the Acceleration Vector</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./03-04-03-projectile-motion.html">
+                        <span class="toc__sub-num">3.4.3</span>
+                        <span class="toc__sub-title">Projectile Motion</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./03-04-04-keplers-laws.html">
+                        <span class="toc__sub-num">3.4.4</span>
+                        <span class="toc__sub-title">Kepler’s Laws</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link toc__sub-link--exercises" href="./03-04-05-section-exercises.html">
+                        
+                        <span class="toc__sub-title">Section 3.4 Exercises</span>
+                      </a>
+                    </li>
+                    
+                  </ol>
+                </div>
+                
+              </li>
+              
+            </ol>
+          </li>
+          
+          <li class="toc__chapter">
+            <span class="toc__chapter-link toc__chapter-label">
+              <span class="toc__kicker">Chapter 4</span>
+              <span class="toc__name">Differentiation of Functions of Several Variables</span>
+            </span>
+            <ol class="toc__sections">
+              
+              
+              <li class="toc__section" data-toc-section="4.1">
+                
+                <button type="button" class="toc__section-toggle" data-toc-section-toggle aria-expanded="false" aria-controls="toc-subs-4-1">
+                  <span class="toc__section-num">4.1</span>
+                  <span class="toc__section-label">Functions of Several Variables</span>
+                  <span class="tag tag--draft">Draft</span>
+                  <span class="toc__section-arrow" aria-hidden="true">
+                    <svg class="toc__section-chevron" viewBox="0 0 10 10" focusable="false">
+                      <path d="M3.25 1.75 L7.5 5 L3.25 8.25"/>
+                    </svg>
+                  </span>
+                </button>
+                <div class="toc__subsections-wrap" id="toc-subs-4-1" inert>
+                  <ol class="toc__subsections">
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./04-01-00-introduction.html">
+                        <span class="toc__sub-num"></span>
+                        <span class="toc__sub-title">Introduction</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./04-01-01-functions-of-two-variables.html">
+                        <span class="toc__sub-num">4.1.1</span>
+                        <span class="toc__sub-title">Functions of Two Variables</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./04-01-02-graphing-functions-of-two-variables.html">
+                        <span class="toc__sub-num">4.1.2</span>
+                        <span class="toc__sub-title">Graphing Functions of Two Variables</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./04-01-03-level-curves.html">
+                        <span class="toc__sub-num">4.1.3</span>
+                        <span class="toc__sub-title">Level Curves</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./04-01-04-functions-of-more-than-two-variables.html">
+                        <span class="toc__sub-num">4.1.4</span>
+                        <span class="toc__sub-title">Functions of More Than Two Variables</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link toc__sub-link--exercises" href="./04-01-05-section-exercises.html">
+                        
+                        <span class="toc__sub-title">Section 4.1 Exercises</span>
+                      </a>
+                    </li>
+                    
+                  </ol>
+                </div>
+                
+              </li>
+              
+              
+              <li class="toc__section" data-toc-section="4.2">
+                
+                <button type="button" class="toc__section-toggle" data-toc-section-toggle aria-expanded="false" aria-controls="toc-subs-4-2">
+                  <span class="toc__section-num">4.2</span>
+                  <span class="toc__section-label">Limits and Continuity</span>
+                  <span class="tag tag--draft">Draft</span>
+                  <span class="toc__section-arrow" aria-hidden="true">
+                    <svg class="toc__section-chevron" viewBox="0 0 10 10" focusable="false">
+                      <path d="M3.25 1.75 L7.5 5 L3.25 8.25"/>
+                    </svg>
+                  </span>
+                </button>
+                <div class="toc__subsections-wrap" id="toc-subs-4-2" inert>
+                  <ol class="toc__subsections">
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./04-02-00-introduction.html">
+                        <span class="toc__sub-num"></span>
+                        <span class="toc__sub-title">Introduction</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./04-02-01-limit-of-a-function-of-two-variables.html">
+                        <span class="toc__sub-num">4.2.1</span>
+                        <span class="toc__sub-title">Limit of a Function of Two Variables</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./04-02-02-interior-points-and-boundary-points.html">
+                        <span class="toc__sub-num">4.2.2</span>
+                        <span class="toc__sub-title">Interior Points and Boundary Points</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./04-02-03-continuity-of-functions-of-two-variables.html">
+                        <span class="toc__sub-num">4.2.3</span>
+                        <span class="toc__sub-title">Continuity of Functions of Two Variables</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./04-02-04-functions-of-three-or-more-variables.html">
+                        <span class="toc__sub-num">4.2.4</span>
+                        <span class="toc__sub-title">Functions of Three or More Variables</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link toc__sub-link--exercises" href="./04-02-05-section-exercises.html">
+                        
+                        <span class="toc__sub-title">Section 4.2 Exercises</span>
+                      </a>
+                    </li>
+                    
+                  </ol>
+                </div>
+                
+              </li>
+              
+              
+              <li class="toc__section" data-toc-section="4.3">
+                
+                <button type="button" class="toc__section-toggle" data-toc-section-toggle aria-expanded="false" aria-controls="toc-subs-4-3">
+                  <span class="toc__section-num">4.3</span>
+                  <span class="toc__section-label">Partial Derivatives</span>
+                  <span class="tag tag--draft">Draft</span>
+                  <span class="toc__section-arrow" aria-hidden="true">
+                    <svg class="toc__section-chevron" viewBox="0 0 10 10" focusable="false">
+                      <path d="M3.25 1.75 L7.5 5 L3.25 8.25"/>
+                    </svg>
+                  </span>
+                </button>
+                <div class="toc__subsections-wrap" id="toc-subs-4-3" inert>
+                  <ol class="toc__subsections">
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./04-03-00-introduction.html">
+                        <span class="toc__sub-num"></span>
+                        <span class="toc__sub-title">Introduction</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./04-03-01-derivatives-of-a-function-of-two-variables.html">
+                        <span class="toc__sub-num">4.3.1</span>
+                        <span class="toc__sub-title">Derivatives of a Function of Two Variables</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./04-03-02-functions-of-more-than-two-variables.html">
+                        <span class="toc__sub-num">4.3.2</span>
+                        <span class="toc__sub-title">Functions of More Than Two Variables</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./04-03-03-higher-order-partial-derivatives.html">
+                        <span class="toc__sub-num">4.3.3</span>
+                        <span class="toc__sub-title">Higher-Order Partial Derivatives</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./04-03-04-partial-differential-equations.html">
+                        <span class="toc__sub-num">4.3.4</span>
+                        <span class="toc__sub-title">Partial Differential Equations</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link toc__sub-link--exercises" href="./04-03-05-section-exercises.html">
+                        
+                        <span class="toc__sub-title">Section 4.3 Exercises</span>
+                      </a>
+                    </li>
+                    
+                  </ol>
+                </div>
+                
+              </li>
+              
+              
+              <li class="toc__section" data-toc-section="4.4">
+                
+                <button type="button" class="toc__section-toggle" data-toc-section-toggle aria-expanded="false" aria-controls="toc-subs-4-4">
+                  <span class="toc__section-num">4.4</span>
+                  <span class="toc__section-label">Tangent Planes and Linear Approximations</span>
+                  <span class="tag tag--draft">Draft</span>
+                  <span class="toc__section-arrow" aria-hidden="true">
+                    <svg class="toc__section-chevron" viewBox="0 0 10 10" focusable="false">
+                      <path d="M3.25 1.75 L7.5 5 L3.25 8.25"/>
+                    </svg>
+                  </span>
+                </button>
+                <div class="toc__subsections-wrap" id="toc-subs-4-4" inert>
+                  <ol class="toc__subsections">
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./04-04-00-introduction.html">
+                        <span class="toc__sub-num"></span>
+                        <span class="toc__sub-title">Introduction</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./04-04-01-tangent-planes.html">
+                        <span class="toc__sub-num">4.4.1</span>
+                        <span class="toc__sub-title">Tangent Planes</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./04-04-02-linear-approximations.html">
+                        <span class="toc__sub-num">4.4.2</span>
+                        <span class="toc__sub-title">Linear Approximations</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./04-04-03-differentiability.html">
+                        <span class="toc__sub-num">4.4.3</span>
+                        <span class="toc__sub-title">Differentiability</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./04-04-04-differentials.html">
+                        <span class="toc__sub-num">4.4.4</span>
+                        <span class="toc__sub-title">Differentials</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./04-04-05-differentiability-of-a-function-of-three-variables.html">
+                        <span class="toc__sub-num">4.4.5</span>
+                        <span class="toc__sub-title">Differentiability of a Function of Three Variables</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link toc__sub-link--exercises" href="./04-04-06-section-exercises.html">
+                        
+                        <span class="toc__sub-title">Section 4.4 Exercises</span>
+                      </a>
+                    </li>
+                    
+                  </ol>
+                </div>
+                
+              </li>
+              
+              
+              <li class="toc__section" data-toc-section="4.5">
+                
+                <button type="button" class="toc__section-toggle" data-toc-section-toggle aria-expanded="false" aria-controls="toc-subs-4-5">
+                  <span class="toc__section-num">4.5</span>
+                  <span class="toc__section-label">The Chain Rule</span>
+                  <span class="tag tag--draft">Draft</span>
+                  <span class="toc__section-arrow" aria-hidden="true">
+                    <svg class="toc__section-chevron" viewBox="0 0 10 10" focusable="false">
+                      <path d="M3.25 1.75 L7.5 5 L3.25 8.25"/>
+                    </svg>
+                  </span>
+                </button>
+                <div class="toc__subsections-wrap" id="toc-subs-4-5" inert>
+                  <ol class="toc__subsections">
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./04-05-00-introduction.html">
+                        <span class="toc__sub-num"></span>
+                        <span class="toc__sub-title">Introduction</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./04-05-01-chain-rules-for-one-or-two-independent-variables.html">
+                        <span class="toc__sub-num">4.5.1</span>
+                        <span class="toc__sub-title">Chain Rules for One or Two Independent Variables</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./04-05-02-the-generalized-chain-rule.html">
+                        <span class="toc__sub-num">4.5.2</span>
+                        <span class="toc__sub-title">The Generalized Chain Rule</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./04-05-03-implicit-differentiation.html">
+                        <span class="toc__sub-num">4.5.3</span>
+                        <span class="toc__sub-title">Implicit Differentiation</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link toc__sub-link--exercises" href="./04-05-04-section-exercises.html">
+                        
+                        <span class="toc__sub-title">Section 4.5 Exercises</span>
+                      </a>
+                    </li>
+                    
+                  </ol>
+                </div>
+                
+              </li>
+              
+              
+              <li class="toc__section" data-toc-section="4.6">
+                
+                <button type="button" class="toc__section-toggle" data-toc-section-toggle aria-expanded="false" aria-controls="toc-subs-4-6">
+                  <span class="toc__section-num">4.6</span>
+                  <span class="toc__section-label">Directional Derivatives and the Gradient</span>
+                  <span class="tag tag--draft">Draft</span>
+                  <span class="toc__section-arrow" aria-hidden="true">
+                    <svg class="toc__section-chevron" viewBox="0 0 10 10" focusable="false">
+                      <path d="M3.25 1.75 L7.5 5 L3.25 8.25"/>
+                    </svg>
+                  </span>
+                </button>
+                <div class="toc__subsections-wrap" id="toc-subs-4-6" inert>
+                  <ol class="toc__subsections">
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./04-06-00-introduction.html">
+                        <span class="toc__sub-num"></span>
+                        <span class="toc__sub-title">Introduction</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./04-06-01-directional-derivatives.html">
+                        <span class="toc__sub-num">4.6.1</span>
+                        <span class="toc__sub-title">Directional Derivatives</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./04-06-02-gradient.html">
+                        <span class="toc__sub-num">4.6.2</span>
+                        <span class="toc__sub-title">Gradient</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./04-06-03-gradients-and-level-curves.html">
+                        <span class="toc__sub-num">4.6.3</span>
+                        <span class="toc__sub-title">Gradients and Level Curves</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./04-06-04-three-dimensional-gradients-and-directional-derivatives.html">
+                        <span class="toc__sub-num">4.6.4</span>
+                        <span class="toc__sub-title">Three-Dimensional Gradients and Directional Derivatives</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link toc__sub-link--exercises" href="./04-06-05-section-exercises.html">
+                        
+                        <span class="toc__sub-title">Section 4.6 Exercises</span>
+                      </a>
+                    </li>
+                    
+                  </ol>
+                </div>
+                
+              </li>
+              
+              
+              <li class="toc__section" data-toc-section="4.7">
+                
+                <button type="button" class="toc__section-toggle" data-toc-section-toggle aria-expanded="false" aria-controls="toc-subs-4-7">
+                  <span class="toc__section-num">4.7</span>
+                  <span class="toc__section-label">Maxima/Minima Problems</span>
+                  <span class="tag tag--draft">Draft</span>
+                  <span class="toc__section-arrow" aria-hidden="true">
+                    <svg class="toc__section-chevron" viewBox="0 0 10 10" focusable="false">
+                      <path d="M3.25 1.75 L7.5 5 L3.25 8.25"/>
+                    </svg>
+                  </span>
+                </button>
+                <div class="toc__subsections-wrap" id="toc-subs-4-7" inert>
+                  <ol class="toc__subsections">
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./04-07-00-introduction.html">
+                        <span class="toc__sub-num"></span>
+                        <span class="toc__sub-title">Introduction</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./04-07-01-critical-points.html">
+                        <span class="toc__sub-num">4.7.1</span>
+                        <span class="toc__sub-title">Critical Points</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./04-07-02-second-derivative-test.html">
+                        <span class="toc__sub-num">4.7.2</span>
+                        <span class="toc__sub-title">Second Derivative Test</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./04-07-03-absolute-maxima-and-minima.html">
+                        <span class="toc__sub-num">4.7.3</span>
+                        <span class="toc__sub-title">Absolute Maxima and Minima</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link toc__sub-link--exercises" href="./04-07-04-section-exercises.html">
+                        
+                        <span class="toc__sub-title">Section 4.7 Exercises</span>
+                      </a>
+                    </li>
+                    
+                  </ol>
+                </div>
+                
+              </li>
+              
+              
+              <li class="toc__section" data-toc-section="4.8">
+                
+                <button type="button" class="toc__section-toggle" data-toc-section-toggle aria-expanded="false" aria-controls="toc-subs-4-8">
+                  <span class="toc__section-num">4.8</span>
+                  <span class="toc__section-label">Lagrange Multipliers</span>
+                  <span class="tag tag--draft">Draft</span>
+                  <span class="toc__section-arrow" aria-hidden="true">
+                    <svg class="toc__section-chevron" viewBox="0 0 10 10" focusable="false">
+                      <path d="M3.25 1.75 L7.5 5 L3.25 8.25"/>
+                    </svg>
+                  </span>
+                </button>
+                <div class="toc__subsections-wrap" id="toc-subs-4-8" inert>
+                  <ol class="toc__subsections">
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./04-08-00-introduction.html">
+                        <span class="toc__sub-num"></span>
+                        <span class="toc__sub-title">Introduction</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./04-08-01-lagrange-multipliers.html">
+                        <span class="toc__sub-num">4.8.1</span>
+                        <span class="toc__sub-title">Lagrange Multipliers</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./04-08-02-problems-with-two-constraints.html">
+                        <span class="toc__sub-num">4.8.2</span>
+                        <span class="toc__sub-title">Problems with Two Constraints</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link toc__sub-link--exercises" href="./04-08-03-section-exercises.html">
+                        
+                        <span class="toc__sub-title">Section 4.8 Exercises</span>
+                      </a>
+                    </li>
+                    
+                  </ol>
+                </div>
+                
+              </li>
+              
+            </ol>
+          </li>
+          
+          <li class="toc__chapter is-current-chapter">
+            <span class="toc__chapter-link toc__chapter-label">
+              <span class="toc__kicker">Chapter 5</span>
+              <span class="toc__name">Multiple Integration</span>
+            </span>
+            <ol class="toc__sections">
+              
+              
+              <li class="toc__section" data-toc-section="5.1">
+                
+                <button type="button" class="toc__section-toggle" data-toc-section-toggle aria-expanded="false" aria-controls="toc-subs-5-1">
+                  <span class="toc__section-num">5.1</span>
+                  <span class="toc__section-label">Double Integrals over Rectangular Regions</span>
+                  <span class="tag tag--draft">Draft</span>
+                  <span class="toc__section-arrow" aria-hidden="true">
+                    <svg class="toc__section-chevron" viewBox="0 0 10 10" focusable="false">
+                      <path d="M3.25 1.75 L7.5 5 L3.25 8.25"/>
+                    </svg>
+                  </span>
+                </button>
+                <div class="toc__subsections-wrap" id="toc-subs-5-1" inert>
+                  <ol class="toc__subsections">
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./05-01-00-introduction.html">
+                        <span class="toc__sub-num"></span>
+                        <span class="toc__sub-title">Introduction</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./05-01-01-volumes-and-double-integrals.html">
+                        <span class="toc__sub-num">5.1.1</span>
+                        <span class="toc__sub-title">Volumes and Double Integrals</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./05-01-02-properties-of-double-integrals.html">
+                        <span class="toc__sub-num">5.1.2</span>
+                        <span class="toc__sub-title">Properties of Double Integrals</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./05-01-03-iterated-integrals.html">
+                        <span class="toc__sub-num">5.1.3</span>
+                        <span class="toc__sub-title">Iterated Integrals</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./05-01-04-applications-of-double-integrals.html">
+                        <span class="toc__sub-num">5.1.4</span>
+                        <span class="toc__sub-title">Applications of Double Integrals</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link toc__sub-link--exercises" href="./05-01-05-section-exercises.html">
+                        
+                        <span class="toc__sub-title">Section 5.1 Exercises</span>
+                      </a>
+                    </li>
+                    
+                  </ol>
+                </div>
+                
+              </li>
+              
+              
+              <li class="toc__section" data-toc-section="5.2">
+                
+                <button type="button" class="toc__section-toggle" data-toc-section-toggle aria-expanded="false" aria-controls="toc-subs-5-2">
+                  <span class="toc__section-num">5.2</span>
+                  <span class="toc__section-label">Double Integrals over General Regions</span>
+                  <span class="tag tag--draft">Draft</span>
+                  <span class="toc__section-arrow" aria-hidden="true">
+                    <svg class="toc__section-chevron" viewBox="0 0 10 10" focusable="false">
+                      <path d="M3.25 1.75 L7.5 5 L3.25 8.25"/>
+                    </svg>
+                  </span>
+                </button>
+                <div class="toc__subsections-wrap" id="toc-subs-5-2" inert>
+                  <ol class="toc__subsections">
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./05-02-00-introduction.html">
+                        <span class="toc__sub-num"></span>
+                        <span class="toc__sub-title">Introduction</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./05-02-01-general-regions-of-integration.html">
+                        <span class="toc__sub-num">5.2.1</span>
+                        <span class="toc__sub-title">General Regions of Integration</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./05-02-02-double-integrals-over-nonrectangular-regions.html">
+                        <span class="toc__sub-num">5.2.2</span>
+                        <span class="toc__sub-title">Double Integrals over Nonrectangular Regions</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./05-02-03-changing-the-order-of-integration.html">
+                        <span class="toc__sub-num">5.2.3</span>
+                        <span class="toc__sub-title">Changing the Order of Integration</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./05-02-04-calculating-volumes-areas-and-average-values.html">
+                        <span class="toc__sub-num">5.2.4</span>
+                        <span class="toc__sub-title">Calculating Volumes, Areas, and Average Values</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./05-02-05-improper-double-integrals.html">
+                        <span class="toc__sub-num">5.2.5</span>
+                        <span class="toc__sub-title">Improper Double Integrals</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link toc__sub-link--exercises" href="./05-02-06-section-exercises.html">
+                        
+                        <span class="toc__sub-title">Section 5.2 Exercises</span>
+                      </a>
+                    </li>
+                    
+                  </ol>
+                </div>
+                
+              </li>
+              
+              
+              <li class="toc__section is-current-section is-open" data-toc-section="5.3">
+                
+                <button type="button" class="toc__section-toggle" data-toc-section-toggle aria-expanded="true" aria-controls="toc-subs-5-3">
+                  <span class="toc__section-num">5.3</span>
+                  <span class="toc__section-label">Double Integrals in Polar Coordinates</span>
+                  <span class="tag tag--draft">Draft</span>
+                  <span class="toc__section-arrow" aria-hidden="true">
+                    <svg class="toc__section-chevron" viewBox="0 0 10 10" focusable="false">
+                      <path d="M3.25 1.75 L7.5 5 L3.25 8.25"/>
+                    </svg>
+                  </span>
+                </button>
+                <div class="toc__subsections-wrap" id="toc-subs-5-3">
+                  <ol class="toc__subsections">
+                    
+                    <li class="is-current">
+                      <a class="toc__sub-link" href="./05-03-00-introduction.html" aria-current="page">
+                        <span class="toc__sub-num"></span>
+                        <span class="toc__sub-title">Introduction</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./05-03-01-polar-rectangular-regions-of-integration.html">
+                        <span class="toc__sub-num">5.3.1</span>
+                        <span class="toc__sub-title">Polar Rectangular Regions of Integration</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./05-03-02-general-polar-regions-of-integration.html">
+                        <span class="toc__sub-num">5.3.2</span>
+                        <span class="toc__sub-title">General Polar Regions of Integration</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./05-03-03-polar-areas-and-volumes.html">
+                        <span class="toc__sub-num">5.3.3</span>
+                        <span class="toc__sub-title">Polar Areas and Volumes</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link toc__sub-link--exercises" href="./05-03-04-section-exercises.html">
+                        
+                        <span class="toc__sub-title">Section 5.3 Exercises</span>
+                      </a>
+                    </li>
+                    
+                  </ol>
+                </div>
+                
+              </li>
+              
+              
+              <li class="toc__section" data-toc-section="5.4">
+                
+                <button type="button" class="toc__section-toggle" data-toc-section-toggle aria-expanded="false" aria-controls="toc-subs-5-4">
+                  <span class="toc__section-num">5.4</span>
+                  <span class="toc__section-label">Triple Integrals</span>
+                  <span class="tag tag--draft">Draft</span>
+                  <span class="toc__section-arrow" aria-hidden="true">
+                    <svg class="toc__section-chevron" viewBox="0 0 10 10" focusable="false">
+                      <path d="M3.25 1.75 L7.5 5 L3.25 8.25"/>
+                    </svg>
+                  </span>
+                </button>
+                <div class="toc__subsections-wrap" id="toc-subs-5-4" inert>
+                  <ol class="toc__subsections">
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./05-04-00-introduction.html">
+                        <span class="toc__sub-num"></span>
+                        <span class="toc__sub-title">Introduction</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./05-04-01-integrable-functions-of-three-variables.html">
+                        <span class="toc__sub-num">5.4.1</span>
+                        <span class="toc__sub-title">Integrable Functions of Three Variables</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./05-04-02-triple-integrals-over-a-general-bounded-region.html">
+                        <span class="toc__sub-num">5.4.2</span>
+                        <span class="toc__sub-title">Triple Integrals over a General Bounded Region</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./05-04-03-changing-the-order-of-integration.html">
+                        <span class="toc__sub-num">5.4.3</span>
+                        <span class="toc__sub-title">Changing the Order of Integration</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./05-04-04-average-value-of-a-function-of-three-variables.html">
+                        <span class="toc__sub-num">5.4.4</span>
+                        <span class="toc__sub-title">Average Value of a Function of Three Variables</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link toc__sub-link--exercises" href="./05-04-05-section-exercises.html">
+                        
+                        <span class="toc__sub-title">Section 5.4 Exercises</span>
+                      </a>
+                    </li>
+                    
+                  </ol>
+                </div>
+                
+              </li>
+              
+              
+              <li class="toc__section" data-toc-section="5.5">
+                
+                <button type="button" class="toc__section-toggle" data-toc-section-toggle aria-expanded="false" aria-controls="toc-subs-5-5">
+                  <span class="toc__section-num">5.5</span>
+                  <span class="toc__section-label">Triple Integrals in Cylindrical and Spherical Coordinates</span>
+                  <span class="tag tag--draft">Draft</span>
+                  <span class="toc__section-arrow" aria-hidden="true">
+                    <svg class="toc__section-chevron" viewBox="0 0 10 10" focusable="false">
+                      <path d="M3.25 1.75 L7.5 5 L3.25 8.25"/>
+                    </svg>
+                  </span>
+                </button>
+                <div class="toc__subsections-wrap" id="toc-subs-5-5" inert>
+                  <ol class="toc__subsections">
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./05-05-00-introduction.html">
+                        <span class="toc__sub-num"></span>
+                        <span class="toc__sub-title">Introduction</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./05-05-01-review-of-cylindrical-coordinates.html">
+                        <span class="toc__sub-num">5.5.1</span>
+                        <span class="toc__sub-title">Review of Cylindrical Coordinates</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./05-05-02-integration-in-cylindrical-coordinates.html">
+                        <span class="toc__sub-num">5.5.2</span>
+                        <span class="toc__sub-title">Integration in Cylindrical Coordinates</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./05-05-03-review-of-spherical-coordinates.html">
+                        <span class="toc__sub-num">5.5.3</span>
+                        <span class="toc__sub-title">Review of Spherical Coordinates</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./05-05-04-integration-in-spherical-coordinates.html">
+                        <span class="toc__sub-num">5.5.4</span>
+                        <span class="toc__sub-title">Integration in Spherical Coordinates</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link toc__sub-link--exercises" href="./05-05-05-section-exercises.html">
+                        
+                        <span class="toc__sub-title">Section 5.5 Exercises</span>
+                      </a>
+                    </li>
+                    
+                  </ol>
+                </div>
+                
+              </li>
+              
+              
+              <li class="toc__section" data-toc-section="5.6">
+                
+                <button type="button" class="toc__section-toggle" data-toc-section-toggle aria-expanded="false" aria-controls="toc-subs-5-6">
+                  <span class="toc__section-num">5.6</span>
+                  <span class="toc__section-label">Calculating Centers of Mass and Moments of Inertia</span>
+                  <span class="tag tag--draft">Draft</span>
+                  <span class="toc__section-arrow" aria-hidden="true">
+                    <svg class="toc__section-chevron" viewBox="0 0 10 10" focusable="false">
+                      <path d="M3.25 1.75 L7.5 5 L3.25 8.25"/>
+                    </svg>
+                  </span>
+                </button>
+                <div class="toc__subsections-wrap" id="toc-subs-5-6" inert>
+                  <ol class="toc__subsections">
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./05-06-00-introduction.html">
+                        <span class="toc__sub-num"></span>
+                        <span class="toc__sub-title">Introduction</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./05-06-01-center-of-mass-in-two-dimensions.html">
+                        <span class="toc__sub-num">5.6.1</span>
+                        <span class="toc__sub-title">Center of Mass in Two Dimensions</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./05-06-02-moments-of-inertia.html">
+                        <span class="toc__sub-num">5.6.2</span>
+                        <span class="toc__sub-title">Moments of Inertia</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./05-06-03-center-of-mass-and-moments-of-inertia-in-three-dimensions.html">
+                        <span class="toc__sub-num">5.6.3</span>
+                        <span class="toc__sub-title">Center of Mass and Moments of Inertia in Three Dimensions</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link toc__sub-link--exercises" href="./05-06-04-section-exercises.html">
+                        
+                        <span class="toc__sub-title">Section 5.6 Exercises</span>
+                      </a>
+                    </li>
+                    
+                  </ol>
+                </div>
+                
+              </li>
+              
+              
+              <li class="toc__section" data-toc-section="5.7">
+                
+                <button type="button" class="toc__section-toggle" data-toc-section-toggle aria-expanded="false" aria-controls="toc-subs-5-7">
+                  <span class="toc__section-num">5.7</span>
+                  <span class="toc__section-label">Change of Variables in Multiple Integrals</span>
+                  <span class="tag tag--draft">Draft</span>
+                  <span class="toc__section-arrow" aria-hidden="true">
+                    <svg class="toc__section-chevron" viewBox="0 0 10 10" focusable="false">
+                      <path d="M3.25 1.75 L7.5 5 L3.25 8.25"/>
+                    </svg>
+                  </span>
+                </button>
+                <div class="toc__subsections-wrap" id="toc-subs-5-7" inert>
+                  <ol class="toc__subsections">
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./05-07-00-introduction.html">
+                        <span class="toc__sub-num"></span>
+                        <span class="toc__sub-title">Introduction</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./05-07-01-planar-transformations.html">
+                        <span class="toc__sub-num">5.7.1</span>
+                        <span class="toc__sub-title">Planar Transformations</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./05-07-02-jacobians.html">
+                        <span class="toc__sub-num">5.7.2</span>
+                        <span class="toc__sub-title">Jacobians</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./05-07-03-change-of-variables-for-double-integrals.html">
+                        <span class="toc__sub-num">5.7.3</span>
+                        <span class="toc__sub-title">Change of Variables for Double Integrals</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./05-07-04-change-of-variables-for-triple-integrals.html">
+                        <span class="toc__sub-num">5.7.4</span>
+                        <span class="toc__sub-title">Change of Variables for Triple Integrals</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link toc__sub-link--exercises" href="./05-07-05-section-exercises.html">
+                        
+                        <span class="toc__sub-title">Section 5.7 Exercises</span>
+                      </a>
+                    </li>
+                    
+                  </ol>
+                </div>
+                
+              </li>
+              
+            </ol>
+          </li>
+          
+          <li class="toc__chapter">
+            <span class="toc__chapter-link toc__chapter-label">
+              <span class="toc__kicker">Chapter 6</span>
+              <span class="toc__name">Vector Calculus</span>
+            </span>
+            <ol class="toc__sections">
+              
+              
+              <li class="toc__section" data-toc-section="6.1">
+                
+                <button type="button" class="toc__section-toggle" data-toc-section-toggle aria-expanded="false" aria-controls="toc-subs-6-1">
+                  <span class="toc__section-num">6.1</span>
+                  <span class="toc__section-label">Vector Fields</span>
+                  <span class="tag tag--draft">Draft</span>
+                  <span class="toc__section-arrow" aria-hidden="true">
+                    <svg class="toc__section-chevron" viewBox="0 0 10 10" focusable="false">
+                      <path d="M3.25 1.75 L7.5 5 L3.25 8.25"/>
+                    </svg>
+                  </span>
+                </button>
+                <div class="toc__subsections-wrap" id="toc-subs-6-1" inert>
+                  <ol class="toc__subsections">
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./06-01-00-introduction.html">
+                        <span class="toc__sub-num"></span>
+                        <span class="toc__sub-title">Introduction</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./06-01-01-examples-of-vector-fields.html">
+                        <span class="toc__sub-num">6.1.1</span>
+                        <span class="toc__sub-title">Examples of Vector Fields</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./06-01-02-drawing-a-vector-field.html">
+                        <span class="toc__sub-num">6.1.2</span>
+                        <span class="toc__sub-title">Drawing a Vector Field</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./06-01-03-gradient-fields.html">
+                        <span class="toc__sub-num">6.1.3</span>
+                        <span class="toc__sub-title">Gradient Fields</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link toc__sub-link--exercises" href="./06-01-04-section-exercises.html">
+                        
+                        <span class="toc__sub-title">Section 6.1 Exercises</span>
+                      </a>
+                    </li>
+                    
+                  </ol>
+                </div>
+                
+              </li>
+              
+              
+              <li class="toc__section" data-toc-section="6.2">
+                
+                <button type="button" class="toc__section-toggle" data-toc-section-toggle aria-expanded="false" aria-controls="toc-subs-6-2">
+                  <span class="toc__section-num">6.2</span>
+                  <span class="toc__section-label">Line Integrals</span>
+                  <span class="tag tag--draft">Draft</span>
+                  <span class="toc__section-arrow" aria-hidden="true">
+                    <svg class="toc__section-chevron" viewBox="0 0 10 10" focusable="false">
+                      <path d="M3.25 1.75 L7.5 5 L3.25 8.25"/>
+                    </svg>
+                  </span>
+                </button>
+                <div class="toc__subsections-wrap" id="toc-subs-6-2" inert>
+                  <ol class="toc__subsections">
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./06-02-00-introduction.html">
+                        <span class="toc__sub-num"></span>
+                        <span class="toc__sub-title">Introduction</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./06-02-01-scalar-line-integrals.html">
+                        <span class="toc__sub-num">6.2.1</span>
+                        <span class="toc__sub-title">Scalar Line Integrals</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./06-02-02-vector-line-integrals.html">
+                        <span class="toc__sub-num">6.2.2</span>
+                        <span class="toc__sub-title">Vector Line Integrals</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./06-02-03-applications-of-line-integrals.html">
+                        <span class="toc__sub-num">6.2.3</span>
+                        <span class="toc__sub-title">Applications of Line Integrals</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./06-02-04-flux-and-circulation.html">
+                        <span class="toc__sub-num">6.2.4</span>
+                        <span class="toc__sub-title">Flux and Circulation</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link toc__sub-link--exercises" href="./06-02-05-section-exercises.html">
+                        
+                        <span class="toc__sub-title">Section 6.2 Exercises</span>
+                      </a>
+                    </li>
+                    
+                  </ol>
+                </div>
+                
+              </li>
+              
+              
+              <li class="toc__section" data-toc-section="6.3">
+                
+                <button type="button" class="toc__section-toggle" data-toc-section-toggle aria-expanded="false" aria-controls="toc-subs-6-3">
+                  <span class="toc__section-num">6.3</span>
+                  <span class="toc__section-label">Conservative Vector Fields</span>
+                  <span class="tag tag--draft">Draft</span>
+                  <span class="toc__section-arrow" aria-hidden="true">
+                    <svg class="toc__section-chevron" viewBox="0 0 10 10" focusable="false">
+                      <path d="M3.25 1.75 L7.5 5 L3.25 8.25"/>
+                    </svg>
+                  </span>
+                </button>
+                <div class="toc__subsections-wrap" id="toc-subs-6-3" inert>
+                  <ol class="toc__subsections">
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./06-03-00-introduction.html">
+                        <span class="toc__sub-num"></span>
+                        <span class="toc__sub-title">Introduction</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./06-03-01-curves-and-regions.html">
+                        <span class="toc__sub-num">6.3.1</span>
+                        <span class="toc__sub-title">Curves and Regions</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./06-03-02-fundamental-theorem-for-line-integrals.html">
+                        <span class="toc__sub-num">6.3.2</span>
+                        <span class="toc__sub-title">Fundamental Theorem for Line Integrals</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./06-03-03-conservative-vector-fields-and-potential-functions.html">
+                        <span class="toc__sub-num">6.3.3</span>
+                        <span class="toc__sub-title">Conservative Vector Fields and Potential Functions</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./06-03-04-testing-a-vector-field.html">
+                        <span class="toc__sub-num">6.3.4</span>
+                        <span class="toc__sub-title">Testing a Vector Field</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link toc__sub-link--exercises" href="./06-03-05-section-exercises.html">
+                        
+                        <span class="toc__sub-title">Section 6.3 Exercises</span>
+                      </a>
+                    </li>
+                    
+                  </ol>
+                </div>
+                
+              </li>
+              
+              
+              <li class="toc__section" data-toc-section="6.4">
+                
+                <button type="button" class="toc__section-toggle" data-toc-section-toggle aria-expanded="false" aria-controls="toc-subs-6-4">
+                  <span class="toc__section-num">6.4</span>
+                  <span class="toc__section-label">Green’s Theorem</span>
+                  <span class="tag tag--draft">Draft</span>
+                  <span class="toc__section-arrow" aria-hidden="true">
+                    <svg class="toc__section-chevron" viewBox="0 0 10 10" focusable="false">
+                      <path d="M3.25 1.75 L7.5 5 L3.25 8.25"/>
+                    </svg>
+                  </span>
+                </button>
+                <div class="toc__subsections-wrap" id="toc-subs-6-4" inert>
+                  <ol class="toc__subsections">
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./06-04-00-introduction.html">
+                        <span class="toc__sub-num"></span>
+                        <span class="toc__sub-title">Introduction</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./06-04-01-extending-the-fundamental-theorem-of-calculus.html">
+                        <span class="toc__sub-num">6.4.1</span>
+                        <span class="toc__sub-title">Extending the Fundamental Theorem of Calculus</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./06-04-02-circulation-form-of-greens-theorem.html">
+                        <span class="toc__sub-num">6.4.2</span>
+                        <span class="toc__sub-title">Circulation Form of Green’s Theorem</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./06-04-03-flux-form-of-greens-theorem.html">
+                        <span class="toc__sub-num">6.4.3</span>
+                        <span class="toc__sub-title">Flux Form of Green’s Theorem</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./06-04-04-greens-theorem-on-general-regions.html">
+                        <span class="toc__sub-num">6.4.4</span>
+                        <span class="toc__sub-title">Green’s Theorem on General Regions</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link toc__sub-link--exercises" href="./06-04-05-section-exercises.html">
+                        
+                        <span class="toc__sub-title">Section 6.4 Exercises</span>
+                      </a>
+                    </li>
+                    
+                  </ol>
+                </div>
+                
+              </li>
+              
+              
+              <li class="toc__section" data-toc-section="6.5">
+                
+                <button type="button" class="toc__section-toggle" data-toc-section-toggle aria-expanded="false" aria-controls="toc-subs-6-5">
+                  <span class="toc__section-num">6.5</span>
+                  <span class="toc__section-label">Divergence and Curl</span>
+                  <span class="tag tag--draft">Draft</span>
+                  <span class="toc__section-arrow" aria-hidden="true">
+                    <svg class="toc__section-chevron" viewBox="0 0 10 10" focusable="false">
+                      <path d="M3.25 1.75 L7.5 5 L3.25 8.25"/>
+                    </svg>
+                  </span>
+                </button>
+                <div class="toc__subsections-wrap" id="toc-subs-6-5" inert>
+                  <ol class="toc__subsections">
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./06-05-00-introduction.html">
+                        <span class="toc__sub-num"></span>
+                        <span class="toc__sub-title">Introduction</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./06-05-01-divergence.html">
+                        <span class="toc__sub-num">6.5.1</span>
+                        <span class="toc__sub-title">Divergence</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./06-05-02-curl.html">
+                        <span class="toc__sub-num">6.5.2</span>
+                        <span class="toc__sub-title">Curl</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./06-05-03-using-divergence-and-curl.html">
+                        <span class="toc__sub-num">6.5.3</span>
+                        <span class="toc__sub-title">Using Divergence and Curl</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link toc__sub-link--exercises" href="./06-05-04-section-exercises.html">
+                        
+                        <span class="toc__sub-title">Section 6.5 Exercises</span>
+                      </a>
+                    </li>
+                    
+                  </ol>
+                </div>
+                
+              </li>
+              
+              
+              <li class="toc__section" data-toc-section="6.6">
+                
+                <button type="button" class="toc__section-toggle" data-toc-section-toggle aria-expanded="false" aria-controls="toc-subs-6-6">
+                  <span class="toc__section-num">6.6</span>
+                  <span class="toc__section-label">Surface Integrals</span>
+                  <span class="tag tag--draft">Draft</span>
+                  <span class="toc__section-arrow" aria-hidden="true">
+                    <svg class="toc__section-chevron" viewBox="0 0 10 10" focusable="false">
+                      <path d="M3.25 1.75 L7.5 5 L3.25 8.25"/>
+                    </svg>
+                  </span>
+                </button>
+                <div class="toc__subsections-wrap" id="toc-subs-6-6" inert>
+                  <ol class="toc__subsections">
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./06-06-00-introduction.html">
+                        <span class="toc__sub-num"></span>
+                        <span class="toc__sub-title">Introduction</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./06-06-01-parametric-surfaces.html">
+                        <span class="toc__sub-num">6.6.1</span>
+                        <span class="toc__sub-title">Parametric Surfaces</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./06-06-02-surface-area-of-a-parametric-surface.html">
+                        <span class="toc__sub-num">6.6.2</span>
+                        <span class="toc__sub-title">Surface Area of a Parametric Surface</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./06-06-03-surface-integral-of-a-scalar-valued-function.html">
+                        <span class="toc__sub-num">6.6.3</span>
+                        <span class="toc__sub-title">Surface Integral of a Scalar-Valued Function</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./06-06-04-orientation-of-a-surface.html">
+                        <span class="toc__sub-num">6.6.4</span>
+                        <span class="toc__sub-title">Orientation of a Surface</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./06-06-05-surface-integral-of-a-vector-field.html">
+                        <span class="toc__sub-num">6.6.5</span>
+                        <span class="toc__sub-title">Surface Integral of a Vector Field</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link toc__sub-link--exercises" href="./06-06-06-section-exercises.html">
+                        
+                        <span class="toc__sub-title">Section 6.6 Exercises</span>
+                      </a>
+                    </li>
+                    
+                  </ol>
+                </div>
+                
+              </li>
+              
+              
+              <li class="toc__section" data-toc-section="6.7">
+                
+                <button type="button" class="toc__section-toggle" data-toc-section-toggle aria-expanded="false" aria-controls="toc-subs-6-7">
+                  <span class="toc__section-num">6.7</span>
+                  <span class="toc__section-label">Stokes’ Theorem</span>
+                  <span class="tag tag--draft">Draft</span>
+                  <span class="toc__section-arrow" aria-hidden="true">
+                    <svg class="toc__section-chevron" viewBox="0 0 10 10" focusable="false">
+                      <path d="M3.25 1.75 L7.5 5 L3.25 8.25"/>
+                    </svg>
+                  </span>
+                </button>
+                <div class="toc__subsections-wrap" id="toc-subs-6-7" inert>
+                  <ol class="toc__subsections">
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./06-07-00-introduction.html">
+                        <span class="toc__sub-num"></span>
+                        <span class="toc__sub-title">Introduction</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./06-07-01-stokes-theorem.html">
+                        <span class="toc__sub-num">6.7.1</span>
+                        <span class="toc__sub-title">Stokes’ Theorem</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./06-07-02-applying-stokes-theorem.html">
+                        <span class="toc__sub-num">6.7.2</span>
+                        <span class="toc__sub-title">Applying Stokes’ Theorem</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./06-07-03-interpretation-of-curl.html">
+                        <span class="toc__sub-num">6.7.3</span>
+                        <span class="toc__sub-title">Interpretation of Curl</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link toc__sub-link--exercises" href="./06-07-04-section-exercises.html">
+                        
+                        <span class="toc__sub-title">Section 6.7 Exercises</span>
+                      </a>
+                    </li>
+                    
+                  </ol>
+                </div>
+                
+              </li>
+              
+              
+              <li class="toc__section" data-toc-section="6.8">
+                
+                <button type="button" class="toc__section-toggle" data-toc-section-toggle aria-expanded="false" aria-controls="toc-subs-6-8">
+                  <span class="toc__section-num">6.8</span>
+                  <span class="toc__section-label">The Divergence Theorem</span>
+                  <span class="tag tag--draft">Draft</span>
+                  <span class="toc__section-arrow" aria-hidden="true">
+                    <svg class="toc__section-chevron" viewBox="0 0 10 10" focusable="false">
+                      <path d="M3.25 1.75 L7.5 5 L3.25 8.25"/>
+                    </svg>
+                  </span>
+                </button>
+                <div class="toc__subsections-wrap" id="toc-subs-6-8" inert>
+                  <ol class="toc__subsections">
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./06-08-00-introduction.html">
+                        <span class="toc__sub-num"></span>
+                        <span class="toc__sub-title">Introduction</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./06-08-01-overview-of-theorems.html">
+                        <span class="toc__sub-num">6.8.1</span>
+                        <span class="toc__sub-title">Overview of Theorems</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./06-08-02-stating-the-divergence-theorem.html">
+                        <span class="toc__sub-num">6.8.2</span>
+                        <span class="toc__sub-title">Stating the Divergence Theorem</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./06-08-03-using-the-divergence-theorem.html">
+                        <span class="toc__sub-num">6.8.3</span>
+                        <span class="toc__sub-title">Using the Divergence Theorem</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./06-08-04-application-to-electrostatic-fields.html">
+                        <span class="toc__sub-num">6.8.4</span>
+                        <span class="toc__sub-title">Application to Electrostatic Fields</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link toc__sub-link--exercises" href="./06-08-05-section-exercises.html">
+                        
+                        <span class="toc__sub-title">Section 6.8 Exercises</span>
+                      </a>
+                    </li>
+                    
+                  </ol>
+                </div>
+                
+              </li>
+              
+            </ol>
+          </li>
+          
+        </ol>
+      </nav>
+      <p class="toc__footer">
+        <a class="toc__footer-link" href="./glossary.html">Glossary</a>
+      </p>
+    </aside>
+    <script>
+      /* Apply remembered open/closed Contents sections before first paint.
+         The current section always starts open. No hover expand.
+         Then restore the sidebar scroll so it does not jump back to the top. */
+      (function () {
+        var open = null;
+        try {
+          var raw = localStorage.getItem("tb-toc-sections-open");
+          open = raw ? JSON.parse(raw) : null;
+        } catch (e) { open = null; }
+        if (open && Array.isArray(open)) {
+          var set = Object.create(null);
+          for (var i = 0; i < open.length; i++) set[open[i]] = true;
+          var sections = document.querySelectorAll("#toc .toc__section[data-toc-section]");
+          for (var j = 0; j < sections.length; j++) {
+            var el = sections[j];
+            var shouldOpen = !!set[el.getAttribute("data-toc-section")] || el.classList.contains("is-current-section");
+            el.classList.toggle("is-open", shouldOpen);
+            var btn = el.querySelector("[data-toc-section-toggle]");
+            if (btn) btn.setAttribute("aria-expanded", shouldOpen ? "true" : "false");
+            var panel = el.querySelector(".toc__subsections-wrap");
+            if (panel) {
+              if (shouldOpen) panel.removeAttribute("inert");
+              else panel.setAttribute("inert", "");
+            }
+          }
+        }
+
+        var toc = document.getElementById("toc");
+        if (!toc) return;
+        var SCROLL_KEY = "tb-toc-scroll";
+
+        function tocScroller() {
+          function canScroll(node) {
+            if (!node) return false;
+            var oy = window.getComputedStyle(node).overflowY;
+            return (oy === "auto" || oy === "scroll" || oy === "overlay") &&
+              node.scrollHeight > node.clientHeight + 1;
+          }
+          if (canScroll(toc)) return toc;
+          var nodes = toc.querySelectorAll("*");
+          for (var k = 0; k < nodes.length; k++) {
+            if (canScroll(nodes[k])) return nodes[k];
+          }
+          return toc;
+        }
+
+        function saveTocScroll() {
+          var box = tocScroller();
+          if (!box) return;
+          try {
+            sessionStorage.setItem(SCROLL_KEY, JSON.stringify({
+              top: box.scrollTop,
+              id: box.id || "toc"
+            }));
+          } catch (e) {}
+        }
+
+        function restoreTocScroll() {
+          var box = tocScroller();
+          if (!box) return;
+          var saved = null;
+          try {
+            var sraw = sessionStorage.getItem(SCROLL_KEY);
+            saved = sraw ? JSON.parse(sraw) : null;
+          } catch (e) { saved = null; }
+          if (saved && typeof saved.top === "number") {
+            box.scrollTop = saved.top;
+            return;
+          }
+          /* First visit or arrived from outside: only if the current item
+             would be off-screen. Adjust the sidebar scroller only — never
+             the main page (do not use Element.scrollIntoView). */
+          var current = toc.querySelector("[aria-current='page']") ||
+            toc.querySelector("li.is-current") ||
+            toc.querySelector("li.is-current-section");
+          if (!current) return;
+          var s = box.getBoundingClientRect();
+          var r = current.getBoundingClientRect();
+          if (r.top < s.top) box.scrollTop += r.top - s.top;
+          else if (r.bottom > s.bottom) box.scrollTop += r.bottom - s.bottom;
+        }
+
+        restoreTocScroll();
+        toc.addEventListener("click", function (ev) {
+          var a = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
+          if (a && toc.contains(a)) saveTocScroll();
+        }, true);
+        window.addEventListener("pagehide", saveTocScroll);
+      })();
+    </script>
+
+    <div class="main-col">
+      
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li>Interactive Lessons</li>
+          <li>Chapter 5 · Multiple Integration</li>
+          <li>5.3 Double Integrals in Polar Coordinates</li>
+          <li aria-current="page">Introduction</li>
+        </ol>
+      </nav>
+      
+
+      <main id="main">
+        
+        <article class="article">
+          
+          <p class="placeholder-banner placeholder-banner--draft" role="note">
+            Draft: imported from OpenStax and not yet reviewed. It appears only on the preview site, not in the live book.
+          </p>
+          
+          
+          <p class="article__section-title">5.3 Double Integrals in Polar Coordinates</p>
+          <h1>Introduction</h1>
+          <h2 id="sx-h-1">Learning Objectives</h2>
+<ul>
+<li><p>Recognize the format of a double integral over a polar rectangular region.</p></li>
+<li><p>Evaluate a double integral in polar coordinates by using an iterated integral.</p></li>
+<li><p>Recognize the format of a double integral over a general polar region.</p></li>
+<li><p>Use double integrals in polar coordinates to calculate areas and volumes.</p></li>
+</ul>
+<p>Double integrals are sometimes much easier to evaluate if we change rectangular coordinates to polar coordinates. However, before we describe how to make this change, we need to establish the concept of a double integral in a polar rectangular region.</p>
+        </article>
+        
+      </main>
+
+      
+      <nav class="pager" aria-label="Previous and next pages">
+        <div class="pager__row pager__row--subsections">
+          <p class="pager__label">Subsections</p>
+          <div class="pager__links">
+            
+            <a class="pager__link pager__link--prev" href="./05-02-06-section-exercises.html">
+              <span class="pager__dir">Previous subsection</span>
+              <span class="pager__title">Section 5.2 Exercises</span>
+            </a>
+            
+            
+            <a class="pager__link pager__link--next" href="./05-03-01-polar-rectangular-regions-of-integration.html">
+              <span class="pager__dir">Next subsection</span>
+              <span class="pager__title">5.3.1 Polar Rectangular Regions of Integration</span>
+            </a>
+            
+          </div>
+        </div>
+        <div class="pager__row pager__row--sections">
+          <p class="pager__label">Sections</p>
+          <div class="pager__links">
+            
+            <a class="pager__link pager__link--prev" href="./05-02-00-introduction.html">
+              <span class="pager__dir">Previous section</span>
+              <span class="pager__title">5.2 Double Integrals over General Regions</span>
+            </a>
+            
+            
+            <a class="pager__link pager__link--next" href="./05-04-00-introduction.html">
+              <span class="pager__dir">Next section</span>
+              <span class="pager__title">5.4 Triple Integrals</span>
+            </a>
+            
+          </div>
+        </div>
+      </nav>
+      
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p>Interactive Lessons · Calculus III · MATH V21C · Michael McCain, Ventura College</p>
+      <p>A work in progress. Later sections will be added as they are written.</p>
+      
+      <p class="site-footer__attribution">Content from <a href="https://openstax.org/books/calculus-volume-3/pages/5-3-double-integrals-in-polar-coordinates">Calculus Volume 3</a> by Gilbert Strang and Edwin “Jed” Herman, OpenStax, licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license">CC BY-NC-SA 4.0</a>. Access for free at <a href="https://openstax.org">openstax.org</a>.</p>
+      
+    </div>
+  </footer>
+
+  <div class="search" id="search" data-search hidden>
+    <div class="search__backdrop" data-search-close></div>
+    <div class="search__dialog" role="dialog" aria-modal="true" aria-labelledby="search-title">
+      <div class="search__head">
+        <h2 class="search__title" id="search-title">Search</h2>
+        <button type="button" class="search__close" data-search-close>Close<span class="search__kbd" aria-hidden="true">Esc</span></button>
+      </div>
+      <div class="search__field">
+        <svg class="search__icon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12.7 12.7 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input class="search__input" id="search-input" data-search-input type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="search-results" aria-activedescendant="" aria-label="Search terms, theorems, and examples" placeholder="Search terms, theorems, examples…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">
+      </div>
+      <p class="search__status" id="search-status" role="status" aria-live="polite" data-search-status></p>
+      <div class="search__body" data-search-body tabindex="-1">
+        <div class="search__hint" data-search-hint>
+          <p class="search__hint-text">Jump to any term, theorem, or example. Try:</p>
+          <p class="search__chips">
+            <button type="button" class="search__chip" data-search-chip="cross product">cross product</button>
+            <button type="button" class="search__chip" data-search-chip="curl">curl</button>
+            <button type="button" class="search__chip" data-search-chip="parametric">parametric</button>
+            <button type="button" class="search__chip" data-search-chip="arc length">arc length</button>
+            <button type="button" class="search__chip" data-search-chip="divergence theorem">divergence theorem</button>
+          </p>
+        </div>
+        <div class="search__results" id="search-results" role="listbox" aria-label="Search results" data-search-results></div>
+      </div>
+      <p class="search__foot" aria-hidden="true"><span><kbd>↑</kbd> <kbd>↓</kbd> move</span> <span><kbd>Enter</kbd> open</span> <span><kbd>Esc</kbd> close</span> <span class="search__foot-key"><kbd>/</kbd> opens search</span></p>
+    </div>
+  </div>
+
+  <script type="application/json" id="tb-tex-macros">{"\\R":"\\mathbb{R}","\\norm":"\\left\\lVert #1\\right\\rVert","\\vecb":"\\mathbf{#1}","\\abs":"\\left\\lvert #1\\right\\rvert"}</script>
+  <script src="./assets/textbook.js"></script>
+  <script src="./assets/search.js" defer data-index="./search-index.json" data-katex="./assets/questions/vendor/katex.mjs"></script>
+  <script type="module" src="./assets/tb-controls.js"></script>
+  <script type="module" src="./assets/tb-questions.js"></script>
+</body>
+</html>

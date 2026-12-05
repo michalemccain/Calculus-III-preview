@@ -1,0 +1,2773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    /* Runs before first paint: marks the page as scripted and restores the
+       remembered sidebar state and reader text size so neither flashes. */
+    (function (d) {
+      d.classList.add("js");
+      try { if (localStorage.getItem("tb-toc-collapsed") === "1") d.classList.add("toc-collapsed"); } catch (e) {}
+      try {
+        var s = parseFloat(localStorage.getItem("tb-reader-scale"));
+        if (s >= 0.8 && s <= 1.6) d.style.setProperty("--reader-scale", String(s));
+      } catch (e) {}
+    })(document.documentElement);
+  </script>
+  <title>Glossary — Interactive Lessons</title>
+  <meta name="description" content="Interactive Lessons for Calculus III (MATH V21C) at Ventura College.">
+  <meta name="author" content="Michael McCain, Ventura College">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="./assets/theme.css">
+  <link rel="stylesheet" href="./assets/katex.min.css">
+  <link rel="stylesheet" href="./assets/textbook.css">
+  <link rel="stylesheet" href="./assets/generated-layout.css">
+  <link rel="stylesheet" href="./assets/questions.css">
+  <link rel="stylesheet" href="./assets/search.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  
+  <div class="preview-banner" role="note">
+    <strong class="preview-banner__tag">Latest preview</strong>
+    <span>built Sat Dec 5, 2:08 AM PT · 4abb720</span>
+    <a href="./figure-gallery.html">Figure gallery</a>
+    <a href="https://michalemccain.github.io/Calculus-III/">Live book</a>
+    <span class="preview-banner__whats-new">What&#39;s new: Add search: a magnifier or / opens a dialog that jumps to any term, theorem, or example, with equations.</span>
+  </div>
+  
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <div class="site-header__start">
+        <button type="button" class="toc-toggle" data-toc-toggle aria-expanded="false" aria-controls="toc" aria-label="Show navigation">
+          <span class="toc-toggle__icon" aria-hidden="true"></span>
+          Contents
+        </button>
+        <a class="site-title" href="./index.html">
+          <span class="site-title__book">Interactive Lessons</span>
+          <span class="site-title__sub">Calculus III · MATH V21C</span>
+        </a>
+      </div>
+      <div class="site-header__end">
+      <p class="site-byline">Michael McCain, Ventura College</p>
+      <button type="button" class="search-toggle" data-search-open aria-haspopup="dialog" aria-controls="search" aria-label="Search" title="Search (press /)">
+        <svg class="search-toggle__icon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12.7 12.7 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <div class="text-size" data-text-size>
+        <button type="button" class="text-size__toggle" data-text-size-toggle aria-expanded="false" aria-controls="text-size-popover" aria-haspopup="dialog" aria-label="Text size">
+          <span class="text-size__aa" aria-hidden="true">Aa</span>
+        </button>
+        <div class="text-size__popover" id="text-size-popover" hidden data-text-size-popover role="dialog" aria-label="Text size">
+          <div class="text-size__row">
+            <button type="button" class="text-size__btn" data-text-size-dec aria-label="Decrease text size">A−</button>
+            <span class="text-size__value" data-text-size-value>100%</span>
+            <button type="button" class="text-size__btn" data-text-size-inc aria-label="Increase text size">A+</button>
+          </div>
+          <button type="button" class="text-size__reset" data-text-size-reset>Reset</button>
+        </div>
+      </div>
+      
+      </div>
+    </div>
+  </header>
+
+  <div class="toc-backdrop" data-toc-backdrop hidden></div>
+
+  <div class="layout">
+    <aside id="toc" class="toc toc--b" aria-label="Table of contents">
+      <div class="toc__head">
+        <h2 class="toc__heading">Contents</h2>
+        <div class="toc__head-actions">
+          <button type="button" class="toc__expand-all" data-toc-expand-all>
+            Expand all
+          </button>
+          <button type="button" class="toc-close" data-toc-close>
+            Close contents
+          </button>
+        </div>
+      </div>
+      <nav class="toc__nav">
+        <ol class="toc__chapters">
+          
+          <li class="toc__chapter">
+            <span class="toc__chapter-link toc__chapter-label">
+              <span class="toc__kicker">Chapter 1</span>
+              <span class="toc__name">Parametric Equations and Polar Coordinates</span>
+            </span>
+            <ol class="toc__sections">
+              
+              
+              <li class="toc__section" data-toc-section="1.1">
+                
+                <button type="button" class="toc__section-toggle" data-toc-section-toggle aria-expanded="false" aria-controls="toc-subs-1-1">
+                  <span class="toc__section-num">1.1</span>
+                  <span class="toc__section-label">Parametric Equations</span>
+                  <span class="tag tag--draft">Draft</span>
+                  <span class="toc__section-arrow" aria-hidden="true">
+                    <svg class="toc__section-chevron" viewBox="0 0 10 10" focusable="false">
+                      <path d="M3.25 1.75 L7.5 5 L3.25 8.25"/>
+                    </svg>
+                  </span>
+                </button>
+                <div class="toc__subsections-wrap" id="toc-subs-1-1" inert>
+                  <ol class="toc__subsections">
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./01-01-00-introduction.html">
+                        <span class="toc__sub-num"></span>
+                        <span class="toc__sub-title">Introduction</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./01-01-01-parametric-equations-and-their-graphs.html">
+                        <span class="toc__sub-num">1.1.1</span>
+                        <span class="toc__sub-title">Parametric Equations and Their Graphs</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./01-01-02-eliminating-the-parameter.html">
+                        <span class="toc__sub-num">1.1.2</span>
+                        <span class="toc__sub-title">Eliminating the Parameter</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./01-01-03-cycloids-and-other-parametric-curves.html">
+                        <span class="toc__sub-num">1.1.3</span>
+                        <span class="toc__sub-title">Cycloids and Other Parametric Curves</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link toc__sub-link--exercises" href="./01-01-04-section-exercises.html">
+                        
+                        <span class="toc__sub-title">Section 1.1 Exercises</span>
+                      </a>
+                    </li>
+                    
+                  </ol>
+                </div>
+                
+              </li>
+              
+              
+              <li class="toc__section" data-toc-section="1.2">
+                
+                <button type="button" class="toc__section-toggle" data-toc-section-toggle aria-expanded="false" aria-controls="toc-subs-1-2">
+                  <span class="toc__section-num">1.2</span>
+                  <span class="toc__section-label">Calculus of Parametric Curves</span>
+                  <span class="tag tag--draft">Draft</span>
+                  <span class="toc__section-arrow" aria-hidden="true">
+                    <svg class="toc__section-chevron" viewBox="0 0 10 10" focusable="false">
+                      <path d="M3.25 1.75 L7.5 5 L3.25 8.25"/>
+                    </svg>
+                  </span>
+                </button>
+                <div class="toc__subsections-wrap" id="toc-subs-1-2" inert>
+                  <ol class="toc__subsections">
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./01-02-00-introduction.html">
+                        <span class="toc__sub-num"></span>
+                        <span class="toc__sub-title">Introduction</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./01-02-01-derivatives-of-parametric-equations.html">
+                        <span class="toc__sub-num">1.2.1</span>
+                        <span class="toc__sub-title">Derivatives of Parametric Equations</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./01-02-02-second-order-derivatives.html">
+                        <span class="toc__sub-num">1.2.2</span>
+                        <span class="toc__sub-title">Second-Order Derivatives</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./01-02-03-integrals-involving-parametric-equations.html">
+                        <span class="toc__sub-num">1.2.3</span>
+                        <span class="toc__sub-title">Integrals Involving Parametric Equations</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./01-02-04-arc-length-of-a-parametric-curve.html">
+                        <span class="toc__sub-num">1.2.4</span>
+                        <span class="toc__sub-title">Arc Length of a Parametric Curve</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./01-02-05-surface-area-generated-by-a-parametric-curve.html">
+                        <span class="toc__sub-num">1.2.5</span>
+                        <span class="toc__sub-title">Surface Area Generated by a Parametric Curve</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link toc__sub-link--exercises" href="./01-02-06-section-exercises.html">
+                        
+                        <span class="toc__sub-title">Section 1.2 Exercises</span>
+                      </a>
+                    </li>
+                    
+                  </ol>
+                </div>
+                
+              </li>
+              
+              
+              <li class="toc__section" data-toc-section="1.3">
+                
+                <button type="button" class="toc__section-toggle" data-toc-section-toggle aria-expanded="false" aria-controls="toc-subs-1-3">
+                  <span class="toc__section-num">1.3</span>
+                  <span class="toc__section-label">Polar Coordinates</span>
+                  <span class="tag tag--draft">Draft</span>
+                  <span class="toc__section-arrow" aria-hidden="true">
+                    <svg class="toc__section-chevron" viewBox="0 0 10 10" focusable="false">
+                      <path d="M3.25 1.75 L7.5 5 L3.25 8.25"/>
+                    </svg>
+                  </span>
+                </button>
+                <div class="toc__subsections-wrap" id="toc-subs-1-3" inert>
+                  <ol class="toc__subsections">
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./01-03-00-introduction.html">
+                        <span class="toc__sub-num"></span>
+                        <span class="toc__sub-title">Introduction</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./01-03-01-defining-polar-coordinates.html">
+                        <span class="toc__sub-num">1.3.1</span>
+                        <span class="toc__sub-title">Defining Polar Coordinates</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./01-03-02-polar-curves.html">
+                        <span class="toc__sub-num">1.3.2</span>
+                        <span class="toc__sub-title">Polar Curves</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./01-03-03-symmetry-in-polar-coordinates.html">
+                        <span class="toc__sub-num">1.3.3</span>
+                        <span class="toc__sub-title">Symmetry in Polar Coordinates</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link toc__sub-link--exercises" href="./01-03-04-section-exercises.html">
+                        
+                        <span class="toc__sub-title">Section 1.3 Exercises</span>
+                      </a>
+                    </li>
+                    
+                  </ol>
+                </div>
+                
+              </li>
+              
+              
+              <li class="toc__section" data-toc-section="1.4">
+                
+                <button type="button" class="toc__section-toggle" data-toc-section-toggle aria-expanded="false" aria-controls="toc-subs-1-4">
+                  <span class="toc__section-num">1.4</span>
+                  <span class="toc__section-label">Area and Arc Length in Polar Coordinates</span>
+                  <span class="tag tag--draft">Draft</span>
+                  <span class="toc__section-arrow" aria-hidden="true">
+                    <svg class="toc__section-chevron" viewBox="0 0 10 10" focusable="false">
+                      <path d="M3.25 1.75 L7.5 5 L3.25 8.25"/>
+                    </svg>
+                  </span>
+                </button>
+                <div class="toc__subsections-wrap" id="toc-subs-1-4" inert>
+                  <ol class="toc__subsections">
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./01-04-00-introduction.html">
+                        <span class="toc__sub-num"></span>
+                        <span class="toc__sub-title">Introduction</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./01-04-01-areas-of-regions-bounded-by-polar-curves.html">
+                        <span class="toc__sub-num">1.4.1</span>
+                        <span class="toc__sub-title">Areas of Regions Bounded by Polar Curves</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./01-04-02-arc-length-in-polar-curves.html">
+                        <span class="toc__sub-num">1.4.2</span>
+                        <span class="toc__sub-title">Arc Length in Polar Curves</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link toc__sub-link--exercises" href="./01-04-03-section-exercises.html">
+                        
+                        <span class="toc__sub-title">Section 1.4 Exercises</span>
+                      </a>
+                    </li>
+                    
+                  </ol>
+                </div>
+                
+              </li>
+              
+              
+              <li class="toc__section" data-toc-section="1.5">
+                
+                <button type="button" class="toc__section-toggle" data-toc-section-toggle aria-expanded="false" aria-controls="toc-subs-1-5">
+                  <span class="toc__section-num">1.5</span>
+                  <span class="toc__section-label">Conic Sections</span>
+                  <span class="tag tag--draft">Draft</span>
+                  <span class="toc__section-arrow" aria-hidden="true">
+                    <svg class="toc__section-chevron" viewBox="0 0 10 10" focusable="false">
+                      <path d="M3.25 1.75 L7.5 5 L3.25 8.25"/>
+                    </svg>
+                  </span>
+                </button>
+                <div class="toc__subsections-wrap" id="toc-subs-1-5" inert>
+                  <ol class="toc__subsections">
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./01-05-00-introduction.html">
+                        <span class="toc__sub-num"></span>
+                        <span class="toc__sub-title">Introduction</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./01-05-01-parabolas.html">
+                        <span class="toc__sub-num">1.5.1</span>
+                        <span class="toc__sub-title">Parabolas</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./01-05-02-ellipses.html">
+                        <span class="toc__sub-num">1.5.2</span>
+                        <span class="toc__sub-title">Ellipses</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./01-05-03-hyperbolas.html">
+                        <span class="toc__sub-num">1.5.3</span>
+                        <span class="toc__sub-title">Hyperbolas</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./01-05-04-eccentricity-and-directrix.html">
+                        <span class="toc__sub-num">1.5.4</span>
+                        <span class="toc__sub-title">Eccentricity and Directrix</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./01-05-05-polar-equations-of-conic-sections.html">
+                        <span class="toc__sub-num">1.5.5</span>
+                        <span class="toc__sub-title">Polar Equations of Conic Sections</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./01-05-06-general-equations-of-degree-two.html">
+                        <span class="toc__sub-num">1.5.6</span>
+                        <span class="toc__sub-title">General Equations of Degree Two</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link toc__sub-link--exercises" href="./01-05-07-section-exercises.html">
+                        
+                        <span class="toc__sub-title">Section 1.5 Exercises</span>
+                      </a>
+                    </li>
+                    
+                  </ol>
+                </div>
+                
+              </li>
+              
+            </ol>
+          </li>
+          
+          <li class="toc__chapter">
+            <span class="toc__chapter-link toc__chapter-label">
+              <span class="toc__kicker">Chapter 2</span>
+              <span class="toc__name">Vectors in Space</span>
+            </span>
+            <ol class="toc__sections">
+              
+              
+              <li class="toc__section" data-toc-section="2.1">
+                
+                <button type="button" class="toc__section-toggle" data-toc-section-toggle aria-expanded="false" aria-controls="toc-subs-2-1">
+                  <span class="toc__section-num">2.1</span>
+                  <span class="toc__section-label">Vectors in the Plane</span>
+                  <span class="tag tag--draft">Draft</span>
+                  <span class="toc__section-arrow" aria-hidden="true">
+                    <svg class="toc__section-chevron" viewBox="0 0 10 10" focusable="false">
+                      <path d="M3.25 1.75 L7.5 5 L3.25 8.25"/>
+                    </svg>
+                  </span>
+                </button>
+                <div class="toc__subsections-wrap" id="toc-subs-2-1" inert>
+                  <ol class="toc__subsections">
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./02-01-00-introduction.html">
+                        <span class="toc__sub-num"></span>
+                        <span class="toc__sub-title">Introduction</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./02-01-01-vector-representation.html">
+                        <span class="toc__sub-num">2.1.1</span>
+                        <span class="toc__sub-title">Vector Representation</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./02-01-02-combining-vectors.html">
+                        <span class="toc__sub-num">2.1.2</span>
+                        <span class="toc__sub-title">Combining Vectors</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./02-01-03-vector-components.html">
+                        <span class="toc__sub-num">2.1.3</span>
+                        <span class="toc__sub-title">Vector Components</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./02-01-04-unit-vectors.html">
+                        <span class="toc__sub-num">2.1.4</span>
+                        <span class="toc__sub-title">Unit Vectors</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./02-01-05-applications-of-vectors.html">
+                        <span class="toc__sub-num">2.1.5</span>
+                        <span class="toc__sub-title">Applications of Vectors</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link toc__sub-link--exercises" href="./02-01-06-section-exercises.html">
+                        
+                        <span class="toc__sub-title">Section 2.1 Exercises</span>
+                      </a>
+                    </li>
+                    
+                  </ol>
+                </div>
+                
+              </li>
+              
+              
+              <li class="toc__section" data-toc-section="2.2">
+                
+                <button type="button" class="toc__section-toggle" data-toc-section-toggle aria-expanded="false" aria-controls="toc-subs-2-2">
+                  <span class="toc__section-num">2.2</span>
+                  <span class="toc__section-label">Vectors in Three Dimensions</span>
+                  <span class="tag tag--draft">Draft</span>
+                  <span class="toc__section-arrow" aria-hidden="true">
+                    <svg class="toc__section-chevron" viewBox="0 0 10 10" focusable="false">
+                      <path d="M3.25 1.75 L7.5 5 L3.25 8.25"/>
+                    </svg>
+                  </span>
+                </button>
+                <div class="toc__subsections-wrap" id="toc-subs-2-2" inert>
+                  <ol class="toc__subsections">
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./02-02-00-introduction.html">
+                        <span class="toc__sub-num"></span>
+                        <span class="toc__sub-title">Introduction</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./02-02-01-three-dimensional-coordinate-systems.html">
+                        <span class="toc__sub-num">2.2.1</span>
+                        <span class="toc__sub-title">Three-Dimensional Coordinate Systems</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./02-02-02-writing-equations-in-r3.html">
+                        <span class="toc__sub-num">2.2.2</span>
+                        <span class="toc__sub-title">Writing Equations in ℝ³</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./02-02-03-working-with-vectors-in-r3.html">
+                        <span class="toc__sub-num">2.2.3</span>
+                        <span class="toc__sub-title">Working with Vectors in ℝ³</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link toc__sub-link--exercises" href="./02-02-04-section-exercises.html">
+                        
+                        <span class="toc__sub-title">Section 2.2 Exercises</span>
+                      </a>
+                    </li>
+                    
+                  </ol>
+                </div>
+                
+              </li>
+              
+              
+              <li class="toc__section" data-toc-section="2.3">
+                
+                <button type="button" class="toc__section-toggle" data-toc-section-toggle aria-expanded="false" aria-controls="toc-subs-2-3">
+                  <span class="toc__section-num">2.3</span>
+                  <span class="toc__section-label">The Dot Product</span>
+                  <span class="tag tag--draft">Draft</span>
+                  <span class="toc__section-arrow" aria-hidden="true">
+                    <svg class="toc__section-chevron" viewBox="0 0 10 10" focusable="false">
+                      <path d="M3.25 1.75 L7.5 5 L3.25 8.25"/>
+                    </svg>
+                  </span>
+                </button>
+                <div class="toc__subsections-wrap" id="toc-subs-2-3" inert>
+                  <ol class="toc__subsections">
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./02-03-00-introduction.html">
+                        <span class="toc__sub-num"></span>
+                        <span class="toc__sub-title">Introduction</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./02-03-01-the-dot-product-and-its-properties.html">
+                        <span class="toc__sub-num">2.3.1</span>
+                        <span class="toc__sub-title">The Dot Product and Its Properties</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./02-03-02-using-the-dot-product-to-find-the-angle-between-two-vectors.html">
+                        <span class="toc__sub-num">2.3.2</span>
+                        <span class="toc__sub-title">Using the Dot Product to Find the Angle between Two Vectors</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./02-03-03-projections.html">
+                        <span class="toc__sub-num">2.3.3</span>
+                        <span class="toc__sub-title">Projections</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./02-03-04-work.html">
+                        <span class="toc__sub-num">2.3.4</span>
+                        <span class="toc__sub-title">Work</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link toc__sub-link--exercises" href="./02-03-05-section-exercises.html">
+                        
+                        <span class="toc__sub-title">Section 2.3 Exercises</span>
+                      </a>
+                    </li>
+                    
+                  </ol>
+                </div>
+                
+              </li>
+              
+              
+              <li class="toc__section" data-toc-section="2.4">
+                
+                <button type="button" class="toc__section-toggle" data-toc-section-toggle aria-expanded="false" aria-controls="toc-subs-2-4">
+                  <span class="toc__section-num">2.4</span>
+                  <span class="toc__section-label">The Cross Product</span>
+                  <span class="tag tag--draft">Draft</span>
+                  <span class="toc__section-arrow" aria-hidden="true">
+                    <svg class="toc__section-chevron" viewBox="0 0 10 10" focusable="false">
+                      <path d="M3.25 1.75 L7.5 5 L3.25 8.25"/>
+                    </svg>
+                  </span>
+                </button>
+                <div class="toc__subsections-wrap" id="toc-subs-2-4" inert>
+                  <ol class="toc__subsections">
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./02-04-00-introduction.html">
+                        <span class="toc__sub-num"></span>
+                        <span class="toc__sub-title">Introduction</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./02-04-01-the-cross-product-and-its-properties.html">
+                        <span class="toc__sub-num">2.4.1</span>
+                        <span class="toc__sub-title">The Cross Product and Its Properties</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./02-04-02-determinants-and-the-cross-product.html">
+                        <span class="toc__sub-num">2.4.2</span>
+                        <span class="toc__sub-title">Determinants and the Cross Product</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./02-04-03-using-the-cross-product.html">
+                        <span class="toc__sub-num">2.4.3</span>
+                        <span class="toc__sub-title">Using the Cross Product</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./02-04-04-the-triple-scalar-product.html">
+                        <span class="toc__sub-num">2.4.4</span>
+                        <span class="toc__sub-title">The Triple Scalar Product</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./02-04-05-applications-of-the-cross-product.html">
+                        <span class="toc__sub-num">2.4.5</span>
+                        <span class="toc__sub-title">Applications of the Cross Product</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link toc__sub-link--exercises" href="./02-04-06-section-exercises.html">
+                        
+                        <span class="toc__sub-title">Section 2.4 Exercises</span>
+                      </a>
+                    </li>
+                    
+                  </ol>
+                </div>
+                
+              </li>
+              
+              
+              <li class="toc__section" data-toc-section="2.5">
+                
+                <button type="button" class="toc__section-toggle" data-toc-section-toggle aria-expanded="false" aria-controls="toc-subs-2-5">
+                  <span class="toc__section-num">2.5</span>
+                  <span class="toc__section-label">Equations of Lines and Planes in Space</span>
+                  <span class="tag tag--draft">Draft</span>
+                  <span class="toc__section-arrow" aria-hidden="true">
+                    <svg class="toc__section-chevron" viewBox="0 0 10 10" focusable="false">
+                      <path d="M3.25 1.75 L7.5 5 L3.25 8.25"/>
+                    </svg>
+                  </span>
+                </button>
+                <div class="toc__subsections-wrap" id="toc-subs-2-5" inert>
+                  <ol class="toc__subsections">
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./02-05-00-introduction.html">
+                        <span class="toc__sub-num"></span>
+                        <span class="toc__sub-title">Introduction</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./02-05-01-equations-for-a-line-in-space.html">
+                        <span class="toc__sub-num">2.5.1</span>
+                        <span class="toc__sub-title">Equations for a Line in Space</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./02-05-02-distance-between-a-point-and-a-line.html">
+                        <span class="toc__sub-num">2.5.2</span>
+                        <span class="toc__sub-title">Distance between a Point and a Line</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./02-05-03-relationships-between-lines.html">
+                        <span class="toc__sub-num">2.5.3</span>
+                        <span class="toc__sub-title">Relationships between Lines</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./02-05-04-equations-for-a-plane.html">
+                        <span class="toc__sub-num">2.5.4</span>
+                        <span class="toc__sub-title">Equations for a Plane</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./02-05-05-parallel-and-intersecting-planes.html">
+                        <span class="toc__sub-num">2.5.5</span>
+                        <span class="toc__sub-title">Parallel and Intersecting Planes</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link toc__sub-link--exercises" href="./02-05-06-section-exercises.html">
+                        
+                        <span class="toc__sub-title">Section 2.5 Exercises</span>
+                      </a>
+                    </li>
+                    
+                  </ol>
+                </div>
+                
+              </li>
+              
+              
+              <li class="toc__section" data-toc-section="2.6">
+                
+                <button type="button" class="toc__section-toggle" data-toc-section-toggle aria-expanded="false" aria-controls="toc-subs-2-6">
+                  <span class="toc__section-num">2.6</span>
+                  <span class="toc__section-label">Quadric Surfaces</span>
+                  <span class="tag tag--draft">Draft</span>
+                  <span class="toc__section-arrow" aria-hidden="true">
+                    <svg class="toc__section-chevron" viewBox="0 0 10 10" focusable="false">
+                      <path d="M3.25 1.75 L7.5 5 L3.25 8.25"/>
+                    </svg>
+                  </span>
+                </button>
+                <div class="toc__subsections-wrap" id="toc-subs-2-6" inert>
+                  <ol class="toc__subsections">
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./02-06-00-introduction.html">
+                        <span class="toc__sub-num"></span>
+                        <span class="toc__sub-title">Introduction</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./02-06-01-identifying-cylinders.html">
+                        <span class="toc__sub-num">2.6.1</span>
+                        <span class="toc__sub-title">Identifying Cylinders</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./02-06-02-quadric-surfaces.html">
+                        <span class="toc__sub-num">2.6.2</span>
+                        <span class="toc__sub-title">Quadric Surfaces</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link toc__sub-link--exercises" href="./02-06-03-section-exercises.html">
+                        
+                        <span class="toc__sub-title">Section 2.6 Exercises</span>
+                      </a>
+                    </li>
+                    
+                  </ol>
+                </div>
+                
+              </li>
+              
+              
+              <li class="toc__section" data-toc-section="2.7">
+                
+                <button type="button" class="toc__section-toggle" data-toc-section-toggle aria-expanded="false" aria-controls="toc-subs-2-7">
+                  <span class="toc__section-num">2.7</span>
+                  <span class="toc__section-label">Cylindrical and Spherical Coordinates</span>
+                  <span class="tag tag--draft">Draft</span>
+                  <span class="toc__section-arrow" aria-hidden="true">
+                    <svg class="toc__section-chevron" viewBox="0 0 10 10" focusable="false">
+                      <path d="M3.25 1.75 L7.5 5 L3.25 8.25"/>
+                    </svg>
+                  </span>
+                </button>
+                <div class="toc__subsections-wrap" id="toc-subs-2-7" inert>
+                  <ol class="toc__subsections">
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./02-07-00-introduction.html">
+                        <span class="toc__sub-num"></span>
+                        <span class="toc__sub-title">Introduction</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./02-07-01-cylindrical-coordinates.html">
+                        <span class="toc__sub-num">2.7.1</span>
+                        <span class="toc__sub-title">Cylindrical Coordinates</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./02-07-02-spherical-coordinates.html">
+                        <span class="toc__sub-num">2.7.2</span>
+                        <span class="toc__sub-title">Spherical Coordinates</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link toc__sub-link--exercises" href="./02-07-03-section-exercises.html">
+                        
+                        <span class="toc__sub-title">Section 2.7 Exercises</span>
+                      </a>
+                    </li>
+                    
+                  </ol>
+                </div>
+                
+              </li>
+              
+            </ol>
+          </li>
+          
+          <li class="toc__chapter">
+            <span class="toc__chapter-link toc__chapter-label">
+              <span class="toc__kicker">Chapter 3</span>
+              <span class="toc__name">Vector-Valued Functions</span>
+            </span>
+            <ol class="toc__sections">
+              
+              
+              <li class="toc__section" data-toc-section="3.1">
+                
+                <button type="button" class="toc__section-toggle" data-toc-section-toggle aria-expanded="false" aria-controls="toc-subs-3-1">
+                  <span class="toc__section-num">3.1</span>
+                  <span class="toc__section-label">Vector-Valued Functions and Space Curves</span>
+                  <span class="tag tag--draft">Draft</span>
+                  <span class="toc__section-arrow" aria-hidden="true">
+                    <svg class="toc__section-chevron" viewBox="0 0 10 10" focusable="false">
+                      <path d="M3.25 1.75 L7.5 5 L3.25 8.25"/>
+                    </svg>
+                  </span>
+                </button>
+                <div class="toc__subsections-wrap" id="toc-subs-3-1" inert>
+                  <ol class="toc__subsections">
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./03-01-00-introduction.html">
+                        <span class="toc__sub-num"></span>
+                        <span class="toc__sub-title">Introduction</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./03-01-01-definition-of-a-vector-valued-function.html">
+                        <span class="toc__sub-num">3.1.1</span>
+                        <span class="toc__sub-title">Definition of a Vector-Valued Function</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./03-01-02-graphing-vector-valued-functions.html">
+                        <span class="toc__sub-num">3.1.2</span>
+                        <span class="toc__sub-title">Graphing Vector-Valued Functions</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./03-01-03-limits-and-continuity-of-a-vector-valued-function.html">
+                        <span class="toc__sub-num">3.1.3</span>
+                        <span class="toc__sub-title">Limits and Continuity of a Vector-Valued Function</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link toc__sub-link--exercises" href="./03-01-04-section-exercises.html">
+                        
+                        <span class="toc__sub-title">Section 3.1 Exercises</span>
+                      </a>
+                    </li>
+                    
+                  </ol>
+                </div>
+                
+              </li>
+              
+              
+              <li class="toc__section" data-toc-section="3.2">
+                
+                <button type="button" class="toc__section-toggle" data-toc-section-toggle aria-expanded="false" aria-controls="toc-subs-3-2">
+                  <span class="toc__section-num">3.2</span>
+                  <span class="toc__section-label">Calculus of Vector-Valued Functions</span>
+                  <span class="tag tag--draft">Draft</span>
+                  <span class="toc__section-arrow" aria-hidden="true">
+                    <svg class="toc__section-chevron" viewBox="0 0 10 10" focusable="false">
+                      <path d="M3.25 1.75 L7.5 5 L3.25 8.25"/>
+                    </svg>
+                  </span>
+                </button>
+                <div class="toc__subsections-wrap" id="toc-subs-3-2" inert>
+                  <ol class="toc__subsections">
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./03-02-00-introduction.html">
+                        <span class="toc__sub-num"></span>
+                        <span class="toc__sub-title">Introduction</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./03-02-01-derivatives-of-vector-valued-functions.html">
+                        <span class="toc__sub-num">3.2.1</span>
+                        <span class="toc__sub-title">Derivatives of Vector-Valued Functions</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./03-02-02-tangent-vectors-and-unit-tangent-vectors.html">
+                        <span class="toc__sub-num">3.2.2</span>
+                        <span class="toc__sub-title">Tangent Vectors and Unit Tangent Vectors</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./03-02-03-integrals-of-vector-valued-functions.html">
+                        <span class="toc__sub-num">3.2.3</span>
+                        <span class="toc__sub-title">Integrals of Vector-Valued Functions</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link toc__sub-link--exercises" href="./03-02-04-section-exercises.html">
+                        
+                        <span class="toc__sub-title">Section 3.2 Exercises</span>
+                      </a>
+                    </li>
+                    
+                  </ol>
+                </div>
+                
+              </li>
+              
+              
+              <li class="toc__section" data-toc-section="3.3">
+                
+                <button type="button" class="toc__section-toggle" data-toc-section-toggle aria-expanded="false" aria-controls="toc-subs-3-3">
+                  <span class="toc__section-num">3.3</span>
+                  <span class="toc__section-label">Arc Length and Curvature</span>
+                  <span class="tag tag--draft">Draft</span>
+                  <span class="toc__section-arrow" aria-hidden="true">
+                    <svg class="toc__section-chevron" viewBox="0 0 10 10" focusable="false">
+                      <path d="M3.25 1.75 L7.5 5 L3.25 8.25"/>
+                    </svg>
+                  </span>
+                </button>
+                <div class="toc__subsections-wrap" id="toc-subs-3-3" inert>
+                  <ol class="toc__subsections">
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./03-03-00-introduction.html">
+                        <span class="toc__sub-num"></span>
+                        <span class="toc__sub-title">Introduction</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./03-03-01-arc-length-for-vector-functions.html">
+                        <span class="toc__sub-num">3.3.1</span>
+                        <span class="toc__sub-title">Arc Length for Vector Functions</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./03-03-02-arc-length-parameterization.html">
+                        <span class="toc__sub-num">3.3.2</span>
+                        <span class="toc__sub-title">Arc-Length Parameterization</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./03-03-03-curvature.html">
+                        <span class="toc__sub-num">3.3.3</span>
+                        <span class="toc__sub-title">Curvature</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./03-03-04-the-normal-and-binormal-vectors.html">
+                        <span class="toc__sub-num">3.3.4</span>
+                        <span class="toc__sub-title">The Normal and Binormal Vectors</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link toc__sub-link--exercises" href="./03-03-05-section-exercises.html">
+                        
+                        <span class="toc__sub-title">Section 3.3 Exercises</span>
+                      </a>
+                    </li>
+                    
+                  </ol>
+                </div>
+                
+              </li>
+              
+              
+              <li class="toc__section" data-toc-section="3.4">
+                
+                <button type="button" class="toc__section-toggle" data-toc-section-toggle aria-expanded="false" aria-controls="toc-subs-3-4">
+                  <span class="toc__section-num">3.4</span>
+                  <span class="toc__section-label">Motion in Space</span>
+                  <span class="tag tag--draft">Draft</span>
+                  <span class="toc__section-arrow" aria-hidden="true">
+                    <svg class="toc__section-chevron" viewBox="0 0 10 10" focusable="false">
+                      <path d="M3.25 1.75 L7.5 5 L3.25 8.25"/>
+                    </svg>
+                  </span>
+                </button>
+                <div class="toc__subsections-wrap" id="toc-subs-3-4" inert>
+                  <ol class="toc__subsections">
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./03-04-00-introduction.html">
+                        <span class="toc__sub-num"></span>
+                        <span class="toc__sub-title">Introduction</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./03-04-01-motion-vectors-in-the-plane-and-in-space.html">
+                        <span class="toc__sub-num">3.4.1</span>
+                        <span class="toc__sub-title">Motion Vectors in the Plane and in Space</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./03-04-02-components-of-the-acceleration-vector.html">
+                        <span class="toc__sub-num">3.4.2</span>
+                        <span class="toc__sub-title">Components of the Acceleration Vector</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./03-04-03-projectile-motion.html">
+                        <span class="toc__sub-num">3.4.3</span>
+                        <span class="toc__sub-title">Projectile Motion</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./03-04-04-keplers-laws.html">
+                        <span class="toc__sub-num">3.4.4</span>
+                        <span class="toc__sub-title">Kepler’s Laws</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link toc__sub-link--exercises" href="./03-04-05-section-exercises.html">
+                        
+                        <span class="toc__sub-title">Section 3.4 Exercises</span>
+                      </a>
+                    </li>
+                    
+                  </ol>
+                </div>
+                
+              </li>
+              
+            </ol>
+          </li>
+          
+          <li class="toc__chapter">
+            <span class="toc__chapter-link toc__chapter-label">
+              <span class="toc__kicker">Chapter 4</span>
+              <span class="toc__name">Differentiation of Functions of Several Variables</span>
+            </span>
+            <ol class="toc__sections">
+              
+              
+              <li class="toc__section" data-toc-section="4.1">
+                
+                <button type="button" class="toc__section-toggle" data-toc-section-toggle aria-expanded="false" aria-controls="toc-subs-4-1">
+                  <span class="toc__section-num">4.1</span>
+                  <span class="toc__section-label">Functions of Several Variables</span>
+                  <span class="tag tag--draft">Draft</span>
+                  <span class="toc__section-arrow" aria-hidden="true">
+                    <svg class="toc__section-chevron" viewBox="0 0 10 10" focusable="false">
+                      <path d="M3.25 1.75 L7.5 5 L3.25 8.25"/>
+                    </svg>
+                  </span>
+                </button>
+                <div class="toc__subsections-wrap" id="toc-subs-4-1" inert>
+                  <ol class="toc__subsections">
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./04-01-00-introduction.html">
+                        <span class="toc__sub-num"></span>
+                        <span class="toc__sub-title">Introduction</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./04-01-01-functions-of-two-variables.html">
+                        <span class="toc__sub-num">4.1.1</span>
+                        <span class="toc__sub-title">Functions of Two Variables</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./04-01-02-graphing-functions-of-two-variables.html">
+                        <span class="toc__sub-num">4.1.2</span>
+                        <span class="toc__sub-title">Graphing Functions of Two Variables</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./04-01-03-level-curves.html">
+                        <span class="toc__sub-num">4.1.3</span>
+                        <span class="toc__sub-title">Level Curves</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./04-01-04-functions-of-more-than-two-variables.html">
+                        <span class="toc__sub-num">4.1.4</span>
+                        <span class="toc__sub-title">Functions of More Than Two Variables</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link toc__sub-link--exercises" href="./04-01-05-section-exercises.html">
+                        
+                        <span class="toc__sub-title">Section 4.1 Exercises</span>
+                      </a>
+                    </li>
+                    
+                  </ol>
+                </div>
+                
+              </li>
+              
+              
+              <li class="toc__section" data-toc-section="4.2">
+                
+                <button type="button" class="toc__section-toggle" data-toc-section-toggle aria-expanded="false" aria-controls="toc-subs-4-2">
+                  <span class="toc__section-num">4.2</span>
+                  <span class="toc__section-label">Limits and Continuity</span>
+                  <span class="tag tag--draft">Draft</span>
+                  <span class="toc__section-arrow" aria-hidden="true">
+                    <svg class="toc__section-chevron" viewBox="0 0 10 10" focusable="false">
+                      <path d="M3.25 1.75 L7.5 5 L3.25 8.25"/>
+                    </svg>
+                  </span>
+                </button>
+                <div class="toc__subsections-wrap" id="toc-subs-4-2" inert>
+                  <ol class="toc__subsections">
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./04-02-00-introduction.html">
+                        <span class="toc__sub-num"></span>
+                        <span class="toc__sub-title">Introduction</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./04-02-01-limit-of-a-function-of-two-variables.html">
+                        <span class="toc__sub-num">4.2.1</span>
+                        <span class="toc__sub-title">Limit of a Function of Two Variables</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./04-02-02-interior-points-and-boundary-points.html">
+                        <span class="toc__sub-num">4.2.2</span>
+                        <span class="toc__sub-title">Interior Points and Boundary Points</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./04-02-03-continuity-of-functions-of-two-variables.html">
+                        <span class="toc__sub-num">4.2.3</span>
+                        <span class="toc__sub-title">Continuity of Functions of Two Variables</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./04-02-04-functions-of-three-or-more-variables.html">
+                        <span class="toc__sub-num">4.2.4</span>
+                        <span class="toc__sub-title">Functions of Three or More Variables</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link toc__sub-link--exercises" href="./04-02-05-section-exercises.html">
+                        
+                        <span class="toc__sub-title">Section 4.2 Exercises</span>
+                      </a>
+                    </li>
+                    
+                  </ol>
+                </div>
+                
+              </li>
+              
+              
+              <li class="toc__section" data-toc-section="4.3">
+                
+                <button type="button" class="toc__section-toggle" data-toc-section-toggle aria-expanded="false" aria-controls="toc-subs-4-3">
+                  <span class="toc__section-num">4.3</span>
+                  <span class="toc__section-label">Partial Derivatives</span>
+                  <span class="tag tag--draft">Draft</span>
+                  <span class="toc__section-arrow" aria-hidden="true">
+                    <svg class="toc__section-chevron" viewBox="0 0 10 10" focusable="false">
+                      <path d="M3.25 1.75 L7.5 5 L3.25 8.25"/>
+                    </svg>
+                  </span>
+                </button>
+                <div class="toc__subsections-wrap" id="toc-subs-4-3" inert>
+                  <ol class="toc__subsections">
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./04-03-00-introduction.html">
+                        <span class="toc__sub-num"></span>
+                        <span class="toc__sub-title">Introduction</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./04-03-01-derivatives-of-a-function-of-two-variables.html">
+                        <span class="toc__sub-num">4.3.1</span>
+                        <span class="toc__sub-title">Derivatives of a Function of Two Variables</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./04-03-02-functions-of-more-than-two-variables.html">
+                        <span class="toc__sub-num">4.3.2</span>
+                        <span class="toc__sub-title">Functions of More Than Two Variables</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./04-03-03-higher-order-partial-derivatives.html">
+                        <span class="toc__sub-num">4.3.3</span>
+                        <span class="toc__sub-title">Higher-Order Partial Derivatives</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./04-03-04-partial-differential-equations.html">
+                        <span class="toc__sub-num">4.3.4</span>
+                        <span class="toc__sub-title">Partial Differential Equations</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link toc__sub-link--exercises" href="./04-03-05-section-exercises.html">
+                        
+                        <span class="toc__sub-title">Section 4.3 Exercises</span>
+                      </a>
+                    </li>
+                    
+                  </ol>
+                </div>
+                
+              </li>
+              
+              
+              <li class="toc__section" data-toc-section="4.4">
+                
+                <button type="button" class="toc__section-toggle" data-toc-section-toggle aria-expanded="false" aria-controls="toc-subs-4-4">
+                  <span class="toc__section-num">4.4</span>
+                  <span class="toc__section-label">Tangent Planes and Linear Approximations</span>
+                  <span class="tag tag--draft">Draft</span>
+                  <span class="toc__section-arrow" aria-hidden="true">
+                    <svg class="toc__section-chevron" viewBox="0 0 10 10" focusable="false">
+                      <path d="M3.25 1.75 L7.5 5 L3.25 8.25"/>
+                    </svg>
+                  </span>
+                </button>
+                <div class="toc__subsections-wrap" id="toc-subs-4-4" inert>
+                  <ol class="toc__subsections">
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./04-04-00-introduction.html">
+                        <span class="toc__sub-num"></span>
+                        <span class="toc__sub-title">Introduction</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./04-04-01-tangent-planes.html">
+                        <span class="toc__sub-num">4.4.1</span>
+                        <span class="toc__sub-title">Tangent Planes</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./04-04-02-linear-approximations.html">
+                        <span class="toc__sub-num">4.4.2</span>
+                        <span class="toc__sub-title">Linear Approximations</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./04-04-03-differentiability.html">
+                        <span class="toc__sub-num">4.4.3</span>
+                        <span class="toc__sub-title">Differentiability</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./04-04-04-differentials.html">
+                        <span class="toc__sub-num">4.4.4</span>
+                        <span class="toc__sub-title">Differentials</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./04-04-05-differentiability-of-a-function-of-three-variables.html">
+                        <span class="toc__sub-num">4.4.5</span>
+                        <span class="toc__sub-title">Differentiability of a Function of Three Variables</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link toc__sub-link--exercises" href="./04-04-06-section-exercises.html">
+                        
+                        <span class="toc__sub-title">Section 4.4 Exercises</span>
+                      </a>
+                    </li>
+                    
+                  </ol>
+                </div>
+                
+              </li>
+              
+              
+              <li class="toc__section" data-toc-section="4.5">
+                
+                <button type="button" class="toc__section-toggle" data-toc-section-toggle aria-expanded="false" aria-controls="toc-subs-4-5">
+                  <span class="toc__section-num">4.5</span>
+                  <span class="toc__section-label">The Chain Rule</span>
+                  <span class="tag tag--draft">Draft</span>
+                  <span class="toc__section-arrow" aria-hidden="true">
+                    <svg class="toc__section-chevron" viewBox="0 0 10 10" focusable="false">
+                      <path d="M3.25 1.75 L7.5 5 L3.25 8.25"/>
+                    </svg>
+                  </span>
+                </button>
+                <div class="toc__subsections-wrap" id="toc-subs-4-5" inert>
+                  <ol class="toc__subsections">
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./04-05-00-introduction.html">
+                        <span class="toc__sub-num"></span>
+                        <span class="toc__sub-title">Introduction</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./04-05-01-chain-rules-for-one-or-two-independent-variables.html">
+                        <span class="toc__sub-num">4.5.1</span>
+                        <span class="toc__sub-title">Chain Rules for One or Two Independent Variables</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./04-05-02-the-generalized-chain-rule.html">
+                        <span class="toc__sub-num">4.5.2</span>
+                        <span class="toc__sub-title">The Generalized Chain Rule</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./04-05-03-implicit-differentiation.html">
+                        <span class="toc__sub-num">4.5.3</span>
+                        <span class="toc__sub-title">Implicit Differentiation</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link toc__sub-link--exercises" href="./04-05-04-section-exercises.html">
+                        
+                        <span class="toc__sub-title">Section 4.5 Exercises</span>
+                      </a>
+                    </li>
+                    
+                  </ol>
+                </div>
+                
+              </li>
+              
+              
+              <li class="toc__section" data-toc-section="4.6">
+                
+                <button type="button" class="toc__section-toggle" data-toc-section-toggle aria-expanded="false" aria-controls="toc-subs-4-6">
+                  <span class="toc__section-num">4.6</span>
+                  <span class="toc__section-label">Directional Derivatives and the Gradient</span>
+                  <span class="tag tag--draft">Draft</span>
+                  <span class="toc__section-arrow" aria-hidden="true">
+                    <svg class="toc__section-chevron" viewBox="0 0 10 10" focusable="false">
+                      <path d="M3.25 1.75 L7.5 5 L3.25 8.25"/>
+                    </svg>
+                  </span>
+                </button>
+                <div class="toc__subsections-wrap" id="toc-subs-4-6" inert>
+                  <ol class="toc__subsections">
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./04-06-00-introduction.html">
+                        <span class="toc__sub-num"></span>
+                        <span class="toc__sub-title">Introduction</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./04-06-01-directional-derivatives.html">
+                        <span class="toc__sub-num">4.6.1</span>
+                        <span class="toc__sub-title">Directional Derivatives</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./04-06-02-gradient.html">
+                        <span class="toc__sub-num">4.6.2</span>
+                        <span class="toc__sub-title">Gradient</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./04-06-03-gradients-and-level-curves.html">
+                        <span class="toc__sub-num">4.6.3</span>
+                        <span class="toc__sub-title">Gradients and Level Curves</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./04-06-04-three-dimensional-gradients-and-directional-derivatives.html">
+                        <span class="toc__sub-num">4.6.4</span>
+                        <span class="toc__sub-title">Three-Dimensional Gradients and Directional Derivatives</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link toc__sub-link--exercises" href="./04-06-05-section-exercises.html">
+                        
+                        <span class="toc__sub-title">Section 4.6 Exercises</span>
+                      </a>
+                    </li>
+                    
+                  </ol>
+                </div>
+                
+              </li>
+              
+              
+              <li class="toc__section" data-toc-section="4.7">
+                
+                <button type="button" class="toc__section-toggle" data-toc-section-toggle aria-expanded="false" aria-controls="toc-subs-4-7">
+                  <span class="toc__section-num">4.7</span>
+                  <span class="toc__section-label">Maxima/Minima Problems</span>
+                  <span class="tag tag--draft">Draft</span>
+                  <span class="toc__section-arrow" aria-hidden="true">
+                    <svg class="toc__section-chevron" viewBox="0 0 10 10" focusable="false">
+                      <path d="M3.25 1.75 L7.5 5 L3.25 8.25"/>
+                    </svg>
+                  </span>
+                </button>
+                <div class="toc__subsections-wrap" id="toc-subs-4-7" inert>
+                  <ol class="toc__subsections">
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./04-07-00-introduction.html">
+                        <span class="toc__sub-num"></span>
+                        <span class="toc__sub-title">Introduction</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./04-07-01-critical-points.html">
+                        <span class="toc__sub-num">4.7.1</span>
+                        <span class="toc__sub-title">Critical Points</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./04-07-02-second-derivative-test.html">
+                        <span class="toc__sub-num">4.7.2</span>
+                        <span class="toc__sub-title">Second Derivative Test</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./04-07-03-absolute-maxima-and-minima.html">
+                        <span class="toc__sub-num">4.7.3</span>
+                        <span class="toc__sub-title">Absolute Maxima and Minima</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link toc__sub-link--exercises" href="./04-07-04-section-exercises.html">
+                        
+                        <span class="toc__sub-title">Section 4.7 Exercises</span>
+                      </a>
+                    </li>
+                    
+                  </ol>
+                </div>
+                
+              </li>
+              
+              
+              <li class="toc__section" data-toc-section="4.8">
+                
+                <button type="button" class="toc__section-toggle" data-toc-section-toggle aria-expanded="false" aria-controls="toc-subs-4-8">
+                  <span class="toc__section-num">4.8</span>
+                  <span class="toc__section-label">Lagrange Multipliers</span>
+                  <span class="tag tag--draft">Draft</span>
+                  <span class="toc__section-arrow" aria-hidden="true">
+                    <svg class="toc__section-chevron" viewBox="0 0 10 10" focusable="false">
+                      <path d="M3.25 1.75 L7.5 5 L3.25 8.25"/>
+                    </svg>
+                  </span>
+                </button>
+                <div class="toc__subsections-wrap" id="toc-subs-4-8" inert>
+                  <ol class="toc__subsections">
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./04-08-00-introduction.html">
+                        <span class="toc__sub-num"></span>
+                        <span class="toc__sub-title">Introduction</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./04-08-01-lagrange-multipliers.html">
+                        <span class="toc__sub-num">4.8.1</span>
+                        <span class="toc__sub-title">Lagrange Multipliers</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./04-08-02-problems-with-two-constraints.html">
+                        <span class="toc__sub-num">4.8.2</span>
+                        <span class="toc__sub-title">Problems with Two Constraints</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link toc__sub-link--exercises" href="./04-08-03-section-exercises.html">
+                        
+                        <span class="toc__sub-title">Section 4.8 Exercises</span>
+                      </a>
+                    </li>
+                    
+                  </ol>
+                </div>
+                
+              </li>
+              
+            </ol>
+          </li>
+          
+          <li class="toc__chapter">
+            <span class="toc__chapter-link toc__chapter-label">
+              <span class="toc__kicker">Chapter 5</span>
+              <span class="toc__name">Multiple Integration</span>
+            </span>
+            <ol class="toc__sections">
+              
+              
+              <li class="toc__section" data-toc-section="5.1">
+                
+                <button type="button" class="toc__section-toggle" data-toc-section-toggle aria-expanded="false" aria-controls="toc-subs-5-1">
+                  <span class="toc__section-num">5.1</span>
+                  <span class="toc__section-label">Double Integrals over Rectangular Regions</span>
+                  <span class="tag tag--draft">Draft</span>
+                  <span class="toc__section-arrow" aria-hidden="true">
+                    <svg class="toc__section-chevron" viewBox="0 0 10 10" focusable="false">
+                      <path d="M3.25 1.75 L7.5 5 L3.25 8.25"/>
+                    </svg>
+                  </span>
+                </button>
+                <div class="toc__subsections-wrap" id="toc-subs-5-1" inert>
+                  <ol class="toc__subsections">
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./05-01-00-introduction.html">
+                        <span class="toc__sub-num"></span>
+                        <span class="toc__sub-title">Introduction</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./05-01-01-volumes-and-double-integrals.html">
+                        <span class="toc__sub-num">5.1.1</span>
+                        <span class="toc__sub-title">Volumes and Double Integrals</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./05-01-02-properties-of-double-integrals.html">
+                        <span class="toc__sub-num">5.1.2</span>
+                        <span class="toc__sub-title">Properties of Double Integrals</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./05-01-03-iterated-integrals.html">
+                        <span class="toc__sub-num">5.1.3</span>
+                        <span class="toc__sub-title">Iterated Integrals</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./05-01-04-applications-of-double-integrals.html">
+                        <span class="toc__sub-num">5.1.4</span>
+                        <span class="toc__sub-title">Applications of Double Integrals</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link toc__sub-link--exercises" href="./05-01-05-section-exercises.html">
+                        
+                        <span class="toc__sub-title">Section 5.1 Exercises</span>
+                      </a>
+                    </li>
+                    
+                  </ol>
+                </div>
+                
+              </li>
+              
+              
+              <li class="toc__section" data-toc-section="5.2">
+                
+                <button type="button" class="toc__section-toggle" data-toc-section-toggle aria-expanded="false" aria-controls="toc-subs-5-2">
+                  <span class="toc__section-num">5.2</span>
+                  <span class="toc__section-label">Double Integrals over General Regions</span>
+                  <span class="tag tag--draft">Draft</span>
+                  <span class="toc__section-arrow" aria-hidden="true">
+                    <svg class="toc__section-chevron" viewBox="0 0 10 10" focusable="false">
+                      <path d="M3.25 1.75 L7.5 5 L3.25 8.25"/>
+                    </svg>
+                  </span>
+                </button>
+                <div class="toc__subsections-wrap" id="toc-subs-5-2" inert>
+                  <ol class="toc__subsections">
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./05-02-00-introduction.html">
+                        <span class="toc__sub-num"></span>
+                        <span class="toc__sub-title">Introduction</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./05-02-01-general-regions-of-integration.html">
+                        <span class="toc__sub-num">5.2.1</span>
+                        <span class="toc__sub-title">General Regions of Integration</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./05-02-02-double-integrals-over-nonrectangular-regions.html">
+                        <span class="toc__sub-num">5.2.2</span>
+                        <span class="toc__sub-title">Double Integrals over Nonrectangular Regions</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./05-02-03-changing-the-order-of-integration.html">
+                        <span class="toc__sub-num">5.2.3</span>
+                        <span class="toc__sub-title">Changing the Order of Integration</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./05-02-04-calculating-volumes-areas-and-average-values.html">
+                        <span class="toc__sub-num">5.2.4</span>
+                        <span class="toc__sub-title">Calculating Volumes, Areas, and Average Values</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./05-02-05-improper-double-integrals.html">
+                        <span class="toc__sub-num">5.2.5</span>
+                        <span class="toc__sub-title">Improper Double Integrals</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link toc__sub-link--exercises" href="./05-02-06-section-exercises.html">
+                        
+                        <span class="toc__sub-title">Section 5.2 Exercises</span>
+                      </a>
+                    </li>
+                    
+                  </ol>
+                </div>
+                
+              </li>
+              
+              
+              <li class="toc__section" data-toc-section="5.3">
+                
+                <button type="button" class="toc__section-toggle" data-toc-section-toggle aria-expanded="false" aria-controls="toc-subs-5-3">
+                  <span class="toc__section-num">5.3</span>
+                  <span class="toc__section-label">Double Integrals in Polar Coordinates</span>
+                  <span class="tag tag--draft">Draft</span>
+                  <span class="toc__section-arrow" aria-hidden="true">
+                    <svg class="toc__section-chevron" viewBox="0 0 10 10" focusable="false">
+                      <path d="M3.25 1.75 L7.5 5 L3.25 8.25"/>
+                    </svg>
+                  </span>
+                </button>
+                <div class="toc__subsections-wrap" id="toc-subs-5-3" inert>
+                  <ol class="toc__subsections">
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./05-03-00-introduction.html">
+                        <span class="toc__sub-num"></span>
+                        <span class="toc__sub-title">Introduction</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./05-03-01-polar-rectangular-regions-of-integration.html">
+                        <span class="toc__sub-num">5.3.1</span>
+                        <span class="toc__sub-title">Polar Rectangular Regions of Integration</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./05-03-02-general-polar-regions-of-integration.html">
+                        <span class="toc__sub-num">5.3.2</span>
+                        <span class="toc__sub-title">General Polar Regions of Integration</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./05-03-03-polar-areas-and-volumes.html">
+                        <span class="toc__sub-num">5.3.3</span>
+                        <span class="toc__sub-title">Polar Areas and Volumes</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link toc__sub-link--exercises" href="./05-03-04-section-exercises.html">
+                        
+                        <span class="toc__sub-title">Section 5.3 Exercises</span>
+                      </a>
+                    </li>
+                    
+                  </ol>
+                </div>
+                
+              </li>
+              
+              
+              <li class="toc__section" data-toc-section="5.4">
+                
+                <button type="button" class="toc__section-toggle" data-toc-section-toggle aria-expanded="false" aria-controls="toc-subs-5-4">
+                  <span class="toc__section-num">5.4</span>
+                  <span class="toc__section-label">Triple Integrals</span>
+                  <span class="tag tag--draft">Draft</span>
+                  <span class="toc__section-arrow" aria-hidden="true">
+                    <svg class="toc__section-chevron" viewBox="0 0 10 10" focusable="false">
+                      <path d="M3.25 1.75 L7.5 5 L3.25 8.25"/>
+                    </svg>
+                  </span>
+                </button>
+                <div class="toc__subsections-wrap" id="toc-subs-5-4" inert>
+                  <ol class="toc__subsections">
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./05-04-00-introduction.html">
+                        <span class="toc__sub-num"></span>
+                        <span class="toc__sub-title">Introduction</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./05-04-01-integrable-functions-of-three-variables.html">
+                        <span class="toc__sub-num">5.4.1</span>
+                        <span class="toc__sub-title">Integrable Functions of Three Variables</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./05-04-02-triple-integrals-over-a-general-bounded-region.html">
+                        <span class="toc__sub-num">5.4.2</span>
+                        <span class="toc__sub-title">Triple Integrals over a General Bounded Region</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./05-04-03-changing-the-order-of-integration.html">
+                        <span class="toc__sub-num">5.4.3</span>
+                        <span class="toc__sub-title">Changing the Order of Integration</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./05-04-04-average-value-of-a-function-of-three-variables.html">
+                        <span class="toc__sub-num">5.4.4</span>
+                        <span class="toc__sub-title">Average Value of a Function of Three Variables</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link toc__sub-link--exercises" href="./05-04-05-section-exercises.html">
+                        
+                        <span class="toc__sub-title">Section 5.4 Exercises</span>
+                      </a>
+                    </li>
+                    
+                  </ol>
+                </div>
+                
+              </li>
+              
+              
+              <li class="toc__section" data-toc-section="5.5">
+                
+                <button type="button" class="toc__section-toggle" data-toc-section-toggle aria-expanded="false" aria-controls="toc-subs-5-5">
+                  <span class="toc__section-num">5.5</span>
+                  <span class="toc__section-label">Triple Integrals in Cylindrical and Spherical Coordinates</span>
+                  <span class="tag tag--draft">Draft</span>
+                  <span class="toc__section-arrow" aria-hidden="true">
+                    <svg class="toc__section-chevron" viewBox="0 0 10 10" focusable="false">
+                      <path d="M3.25 1.75 L7.5 5 L3.25 8.25"/>
+                    </svg>
+                  </span>
+                </button>
+                <div class="toc__subsections-wrap" id="toc-subs-5-5" inert>
+                  <ol class="toc__subsections">
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./05-05-00-introduction.html">
+                        <span class="toc__sub-num"></span>
+                        <span class="toc__sub-title">Introduction</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./05-05-01-review-of-cylindrical-coordinates.html">
+                        <span class="toc__sub-num">5.5.1</span>
+                        <span class="toc__sub-title">Review of Cylindrical Coordinates</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./05-05-02-integration-in-cylindrical-coordinates.html">
+                        <span class="toc__sub-num">5.5.2</span>
+                        <span class="toc__sub-title">Integration in Cylindrical Coordinates</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./05-05-03-review-of-spherical-coordinates.html">
+                        <span class="toc__sub-num">5.5.3</span>
+                        <span class="toc__sub-title">Review of Spherical Coordinates</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./05-05-04-integration-in-spherical-coordinates.html">
+                        <span class="toc__sub-num">5.5.4</span>
+                        <span class="toc__sub-title">Integration in Spherical Coordinates</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link toc__sub-link--exercises" href="./05-05-05-section-exercises.html">
+                        
+                        <span class="toc__sub-title">Section 5.5 Exercises</span>
+                      </a>
+                    </li>
+                    
+                  </ol>
+                </div>
+                
+              </li>
+              
+              
+              <li class="toc__section" data-toc-section="5.6">
+                
+                <button type="button" class="toc__section-toggle" data-toc-section-toggle aria-expanded="false" aria-controls="toc-subs-5-6">
+                  <span class="toc__section-num">5.6</span>
+                  <span class="toc__section-label">Calculating Centers of Mass and Moments of Inertia</span>
+                  <span class="tag tag--draft">Draft</span>
+                  <span class="toc__section-arrow" aria-hidden="true">
+                    <svg class="toc__section-chevron" viewBox="0 0 10 10" focusable="false">
+                      <path d="M3.25 1.75 L7.5 5 L3.25 8.25"/>
+                    </svg>
+                  </span>
+                </button>
+                <div class="toc__subsections-wrap" id="toc-subs-5-6" inert>
+                  <ol class="toc__subsections">
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./05-06-00-introduction.html">
+                        <span class="toc__sub-num"></span>
+                        <span class="toc__sub-title">Introduction</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./05-06-01-center-of-mass-in-two-dimensions.html">
+                        <span class="toc__sub-num">5.6.1</span>
+                        <span class="toc__sub-title">Center of Mass in Two Dimensions</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./05-06-02-moments-of-inertia.html">
+                        <span class="toc__sub-num">5.6.2</span>
+                        <span class="toc__sub-title">Moments of Inertia</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./05-06-03-center-of-mass-and-moments-of-inertia-in-three-dimensions.html">
+                        <span class="toc__sub-num">5.6.3</span>
+                        <span class="toc__sub-title">Center of Mass and Moments of Inertia in Three Dimensions</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link toc__sub-link--exercises" href="./05-06-04-section-exercises.html">
+                        
+                        <span class="toc__sub-title">Section 5.6 Exercises</span>
+                      </a>
+                    </li>
+                    
+                  </ol>
+                </div>
+                
+              </li>
+              
+              
+              <li class="toc__section" data-toc-section="5.7">
+                
+                <button type="button" class="toc__section-toggle" data-toc-section-toggle aria-expanded="false" aria-controls="toc-subs-5-7">
+                  <span class="toc__section-num">5.7</span>
+                  <span class="toc__section-label">Change of Variables in Multiple Integrals</span>
+                  <span class="tag tag--draft">Draft</span>
+                  <span class="toc__section-arrow" aria-hidden="true">
+                    <svg class="toc__section-chevron" viewBox="0 0 10 10" focusable="false">
+                      <path d="M3.25 1.75 L7.5 5 L3.25 8.25"/>
+                    </svg>
+                  </span>
+                </button>
+                <div class="toc__subsections-wrap" id="toc-subs-5-7" inert>
+                  <ol class="toc__subsections">
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./05-07-00-introduction.html">
+                        <span class="toc__sub-num"></span>
+                        <span class="toc__sub-title">Introduction</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./05-07-01-planar-transformations.html">
+                        <span class="toc__sub-num">5.7.1</span>
+                        <span class="toc__sub-title">Planar Transformations</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./05-07-02-jacobians.html">
+                        <span class="toc__sub-num">5.7.2</span>
+                        <span class="toc__sub-title">Jacobians</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./05-07-03-change-of-variables-for-double-integrals.html">
+                        <span class="toc__sub-num">5.7.3</span>
+                        <span class="toc__sub-title">Change of Variables for Double Integrals</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./05-07-04-change-of-variables-for-triple-integrals.html">
+                        <span class="toc__sub-num">5.7.4</span>
+                        <span class="toc__sub-title">Change of Variables for Triple Integrals</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link toc__sub-link--exercises" href="./05-07-05-section-exercises.html">
+                        
+                        <span class="toc__sub-title">Section 5.7 Exercises</span>
+                      </a>
+                    </li>
+                    
+                  </ol>
+                </div>
+                
+              </li>
+              
+            </ol>
+          </li>
+          
+          <li class="toc__chapter">
+            <span class="toc__chapter-link toc__chapter-label">
+              <span class="toc__kicker">Chapter 6</span>
+              <span class="toc__name">Vector Calculus</span>
+            </span>
+            <ol class="toc__sections">
+              
+              
+              <li class="toc__section" data-toc-section="6.1">
+                
+                <button type="button" class="toc__section-toggle" data-toc-section-toggle aria-expanded="false" aria-controls="toc-subs-6-1">
+                  <span class="toc__section-num">6.1</span>
+                  <span class="toc__section-label">Vector Fields</span>
+                  <span class="tag tag--draft">Draft</span>
+                  <span class="toc__section-arrow" aria-hidden="true">
+                    <svg class="toc__section-chevron" viewBox="0 0 10 10" focusable="false">
+                      <path d="M3.25 1.75 L7.5 5 L3.25 8.25"/>
+                    </svg>
+                  </span>
+                </button>
+                <div class="toc__subsections-wrap" id="toc-subs-6-1" inert>
+                  <ol class="toc__subsections">
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./06-01-00-introduction.html">
+                        <span class="toc__sub-num"></span>
+                        <span class="toc__sub-title">Introduction</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./06-01-01-examples-of-vector-fields.html">
+                        <span class="toc__sub-num">6.1.1</span>
+                        <span class="toc__sub-title">Examples of Vector Fields</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./06-01-02-drawing-a-vector-field.html">
+                        <span class="toc__sub-num">6.1.2</span>
+                        <span class="toc__sub-title">Drawing a Vector Field</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./06-01-03-gradient-fields.html">
+                        <span class="toc__sub-num">6.1.3</span>
+                        <span class="toc__sub-title">Gradient Fields</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link toc__sub-link--exercises" href="./06-01-04-section-exercises.html">
+                        
+                        <span class="toc__sub-title">Section 6.1 Exercises</span>
+                      </a>
+                    </li>
+                    
+                  </ol>
+                </div>
+                
+              </li>
+              
+              
+              <li class="toc__section" data-toc-section="6.2">
+                
+                <button type="button" class="toc__section-toggle" data-toc-section-toggle aria-expanded="false" aria-controls="toc-subs-6-2">
+                  <span class="toc__section-num">6.2</span>
+                  <span class="toc__section-label">Line Integrals</span>
+                  <span class="tag tag--draft">Draft</span>
+                  <span class="toc__section-arrow" aria-hidden="true">
+                    <svg class="toc__section-chevron" viewBox="0 0 10 10" focusable="false">
+                      <path d="M3.25 1.75 L7.5 5 L3.25 8.25"/>
+                    </svg>
+                  </span>
+                </button>
+                <div class="toc__subsections-wrap" id="toc-subs-6-2" inert>
+                  <ol class="toc__subsections">
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./06-02-00-introduction.html">
+                        <span class="toc__sub-num"></span>
+                        <span class="toc__sub-title">Introduction</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./06-02-01-scalar-line-integrals.html">
+                        <span class="toc__sub-num">6.2.1</span>
+                        <span class="toc__sub-title">Scalar Line Integrals</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./06-02-02-vector-line-integrals.html">
+                        <span class="toc__sub-num">6.2.2</span>
+                        <span class="toc__sub-title">Vector Line Integrals</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./06-02-03-applications-of-line-integrals.html">
+                        <span class="toc__sub-num">6.2.3</span>
+                        <span class="toc__sub-title">Applications of Line Integrals</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./06-02-04-flux-and-circulation.html">
+                        <span class="toc__sub-num">6.2.4</span>
+                        <span class="toc__sub-title">Flux and Circulation</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link toc__sub-link--exercises" href="./06-02-05-section-exercises.html">
+                        
+                        <span class="toc__sub-title">Section 6.2 Exercises</span>
+                      </a>
+                    </li>
+                    
+                  </ol>
+                </div>
+                
+              </li>
+              
+              
+              <li class="toc__section" data-toc-section="6.3">
+                
+                <button type="button" class="toc__section-toggle" data-toc-section-toggle aria-expanded="false" aria-controls="toc-subs-6-3">
+                  <span class="toc__section-num">6.3</span>
+                  <span class="toc__section-label">Conservative Vector Fields</span>
+                  <span class="tag tag--draft">Draft</span>
+                  <span class="toc__section-arrow" aria-hidden="true">
+                    <svg class="toc__section-chevron" viewBox="0 0 10 10" focusable="false">
+                      <path d="M3.25 1.75 L7.5 5 L3.25 8.25"/>
+                    </svg>
+                  </span>
+                </button>
+                <div class="toc__subsections-wrap" id="toc-subs-6-3" inert>
+                  <ol class="toc__subsections">
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./06-03-00-introduction.html">
+                        <span class="toc__sub-num"></span>
+                        <span class="toc__sub-title">Introduction</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./06-03-01-curves-and-regions.html">
+                        <span class="toc__sub-num">6.3.1</span>
+                        <span class="toc__sub-title">Curves and Regions</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./06-03-02-fundamental-theorem-for-line-integrals.html">
+                        <span class="toc__sub-num">6.3.2</span>
+                        <span class="toc__sub-title">Fundamental Theorem for Line Integrals</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./06-03-03-conservative-vector-fields-and-potential-functions.html">
+                        <span class="toc__sub-num">6.3.3</span>
+                        <span class="toc__sub-title">Conservative Vector Fields and Potential Functions</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./06-03-04-testing-a-vector-field.html">
+                        <span class="toc__sub-num">6.3.4</span>
+                        <span class="toc__sub-title">Testing a Vector Field</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link toc__sub-link--exercises" href="./06-03-05-section-exercises.html">
+                        
+                        <span class="toc__sub-title">Section 6.3 Exercises</span>
+                      </a>
+                    </li>
+                    
+                  </ol>
+                </div>
+                
+              </li>
+              
+              
+              <li class="toc__section" data-toc-section="6.4">
+                
+                <button type="button" class="toc__section-toggle" data-toc-section-toggle aria-expanded="false" aria-controls="toc-subs-6-4">
+                  <span class="toc__section-num">6.4</span>
+                  <span class="toc__section-label">Green’s Theorem</span>
+                  <span class="tag tag--draft">Draft</span>
+                  <span class="toc__section-arrow" aria-hidden="true">
+                    <svg class="toc__section-chevron" viewBox="0 0 10 10" focusable="false">
+                      <path d="M3.25 1.75 L7.5 5 L3.25 8.25"/>
+                    </svg>
+                  </span>
+                </button>
+                <div class="toc__subsections-wrap" id="toc-subs-6-4" inert>
+                  <ol class="toc__subsections">
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./06-04-00-introduction.html">
+                        <span class="toc__sub-num"></span>
+                        <span class="toc__sub-title">Introduction</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./06-04-01-extending-the-fundamental-theorem-of-calculus.html">
+                        <span class="toc__sub-num">6.4.1</span>
+                        <span class="toc__sub-title">Extending the Fundamental Theorem of Calculus</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./06-04-02-circulation-form-of-greens-theorem.html">
+                        <span class="toc__sub-num">6.4.2</span>
+                        <span class="toc__sub-title">Circulation Form of Green’s Theorem</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./06-04-03-flux-form-of-greens-theorem.html">
+                        <span class="toc__sub-num">6.4.3</span>
+                        <span class="toc__sub-title">Flux Form of Green’s Theorem</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./06-04-04-greens-theorem-on-general-regions.html">
+                        <span class="toc__sub-num">6.4.4</span>
+                        <span class="toc__sub-title">Green’s Theorem on General Regions</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link toc__sub-link--exercises" href="./06-04-05-section-exercises.html">
+                        
+                        <span class="toc__sub-title">Section 6.4 Exercises</span>
+                      </a>
+                    </li>
+                    
+                  </ol>
+                </div>
+                
+              </li>
+              
+              
+              <li class="toc__section" data-toc-section="6.5">
+                
+                <button type="button" class="toc__section-toggle" data-toc-section-toggle aria-expanded="false" aria-controls="toc-subs-6-5">
+                  <span class="toc__section-num">6.5</span>
+                  <span class="toc__section-label">Divergence and Curl</span>
+                  <span class="tag tag--draft">Draft</span>
+                  <span class="toc__section-arrow" aria-hidden="true">
+                    <svg class="toc__section-chevron" viewBox="0 0 10 10" focusable="false">
+                      <path d="M3.25 1.75 L7.5 5 L3.25 8.25"/>
+                    </svg>
+                  </span>
+                </button>
+                <div class="toc__subsections-wrap" id="toc-subs-6-5" inert>
+                  <ol class="toc__subsections">
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./06-05-00-introduction.html">
+                        <span class="toc__sub-num"></span>
+                        <span class="toc__sub-title">Introduction</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./06-05-01-divergence.html">
+                        <span class="toc__sub-num">6.5.1</span>
+                        <span class="toc__sub-title">Divergence</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./06-05-02-curl.html">
+                        <span class="toc__sub-num">6.5.2</span>
+                        <span class="toc__sub-title">Curl</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./06-05-03-using-divergence-and-curl.html">
+                        <span class="toc__sub-num">6.5.3</span>
+                        <span class="toc__sub-title">Using Divergence and Curl</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link toc__sub-link--exercises" href="./06-05-04-section-exercises.html">
+                        
+                        <span class="toc__sub-title">Section 6.5 Exercises</span>
+                      </a>
+                    </li>
+                    
+                  </ol>
+                </div>
+                
+              </li>
+              
+              
+              <li class="toc__section" data-toc-section="6.6">
+                
+                <button type="button" class="toc__section-toggle" data-toc-section-toggle aria-expanded="false" aria-controls="toc-subs-6-6">
+                  <span class="toc__section-num">6.6</span>
+                  <span class="toc__section-label">Surface Integrals</span>
+                  <span class="tag tag--draft">Draft</span>
+                  <span class="toc__section-arrow" aria-hidden="true">
+                    <svg class="toc__section-chevron" viewBox="0 0 10 10" focusable="false">
+                      <path d="M3.25 1.75 L7.5 5 L3.25 8.25"/>
+                    </svg>
+                  </span>
+                </button>
+                <div class="toc__subsections-wrap" id="toc-subs-6-6" inert>
+                  <ol class="toc__subsections">
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./06-06-00-introduction.html">
+                        <span class="toc__sub-num"></span>
+                        <span class="toc__sub-title">Introduction</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./06-06-01-parametric-surfaces.html">
+                        <span class="toc__sub-num">6.6.1</span>
+                        <span class="toc__sub-title">Parametric Surfaces</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./06-06-02-surface-area-of-a-parametric-surface.html">
+                        <span class="toc__sub-num">6.6.2</span>
+                        <span class="toc__sub-title">Surface Area of a Parametric Surface</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./06-06-03-surface-integral-of-a-scalar-valued-function.html">
+                        <span class="toc__sub-num">6.6.3</span>
+                        <span class="toc__sub-title">Surface Integral of a Scalar-Valued Function</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./06-06-04-orientation-of-a-surface.html">
+                        <span class="toc__sub-num">6.6.4</span>
+                        <span class="toc__sub-title">Orientation of a Surface</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./06-06-05-surface-integral-of-a-vector-field.html">
+                        <span class="toc__sub-num">6.6.5</span>
+                        <span class="toc__sub-title">Surface Integral of a Vector Field</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link toc__sub-link--exercises" href="./06-06-06-section-exercises.html">
+                        
+                        <span class="toc__sub-title">Section 6.6 Exercises</span>
+                      </a>
+                    </li>
+                    
+                  </ol>
+                </div>
+                
+              </li>
+              
+              
+              <li class="toc__section" data-toc-section="6.7">
+                
+                <button type="button" class="toc__section-toggle" data-toc-section-toggle aria-expanded="false" aria-controls="toc-subs-6-7">
+                  <span class="toc__section-num">6.7</span>
+                  <span class="toc__section-label">Stokes’ Theorem</span>
+                  <span class="tag tag--draft">Draft</span>
+                  <span class="toc__section-arrow" aria-hidden="true">
+                    <svg class="toc__section-chevron" viewBox="0 0 10 10" focusable="false">
+                      <path d="M3.25 1.75 L7.5 5 L3.25 8.25"/>
+                    </svg>
+                  </span>
+                </button>
+                <div class="toc__subsections-wrap" id="toc-subs-6-7" inert>
+                  <ol class="toc__subsections">
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./06-07-00-introduction.html">
+                        <span class="toc__sub-num"></span>
+                        <span class="toc__sub-title">Introduction</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./06-07-01-stokes-theorem.html">
+                        <span class="toc__sub-num">6.7.1</span>
+                        <span class="toc__sub-title">Stokes’ Theorem</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./06-07-02-applying-stokes-theorem.html">
+                        <span class="toc__sub-num">6.7.2</span>
+                        <span class="toc__sub-title">Applying Stokes’ Theorem</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./06-07-03-interpretation-of-curl.html">
+                        <span class="toc__sub-num">6.7.3</span>
+                        <span class="toc__sub-title">Interpretation of Curl</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link toc__sub-link--exercises" href="./06-07-04-section-exercises.html">
+                        
+                        <span class="toc__sub-title">Section 6.7 Exercises</span>
+                      </a>
+                    </li>
+                    
+                  </ol>
+                </div>
+                
+              </li>
+              
+              
+              <li class="toc__section" data-toc-section="6.8">
+                
+                <button type="button" class="toc__section-toggle" data-toc-section-toggle aria-expanded="false" aria-controls="toc-subs-6-8">
+                  <span class="toc__section-num">6.8</span>
+                  <span class="toc__section-label">The Divergence Theorem</span>
+                  <span class="tag tag--draft">Draft</span>
+                  <span class="toc__section-arrow" aria-hidden="true">
+                    <svg class="toc__section-chevron" viewBox="0 0 10 10" focusable="false">
+                      <path d="M3.25 1.75 L7.5 5 L3.25 8.25"/>
+                    </svg>
+                  </span>
+                </button>
+                <div class="toc__subsections-wrap" id="toc-subs-6-8" inert>
+                  <ol class="toc__subsections">
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./06-08-00-introduction.html">
+                        <span class="toc__sub-num"></span>
+                        <span class="toc__sub-title">Introduction</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./06-08-01-overview-of-theorems.html">
+                        <span class="toc__sub-num">6.8.1</span>
+                        <span class="toc__sub-title">Overview of Theorems</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./06-08-02-stating-the-divergence-theorem.html">
+                        <span class="toc__sub-num">6.8.2</span>
+                        <span class="toc__sub-title">Stating the Divergence Theorem</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./06-08-03-using-the-divergence-theorem.html">
+                        <span class="toc__sub-num">6.8.3</span>
+                        <span class="toc__sub-title">Using the Divergence Theorem</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link" href="./06-08-04-application-to-electrostatic-fields.html">
+                        <span class="toc__sub-num">6.8.4</span>
+                        <span class="toc__sub-title">Application to Electrostatic Fields</span>
+                      </a>
+                    </li>
+                    
+                    <li>
+                      <a class="toc__sub-link toc__sub-link--exercises" href="./06-08-05-section-exercises.html">
+                        
+                        <span class="toc__sub-title">Section 6.8 Exercises</span>
+                      </a>
+                    </li>
+                    
+                  </ol>
+                </div>
+                
+              </li>
+              
+            </ol>
+          </li>
+          
+        </ol>
+      </nav>
+      <p class="toc__footer">
+        <a class="toc__footer-link" aria-current="page" href="./glossary.html">Glossary</a>
+      </p>
+    </aside>
+    <script>
+      /* Apply remembered open/closed Contents sections before first paint.
+         The current section always starts open. No hover expand.
+         Then restore the sidebar scroll so it does not jump back to the top. */
+      (function () {
+        var open = null;
+        try {
+          var raw = localStorage.getItem("tb-toc-sections-open");
+          open = raw ? JSON.parse(raw) : null;
+        } catch (e) { open = null; }
+        if (open && Array.isArray(open)) {
+          var set = Object.create(null);
+          for (var i = 0; i < open.length; i++) set[open[i]] = true;
+          var sections = document.querySelectorAll("#toc .toc__section[data-toc-section]");
+          for (var j = 0; j < sections.length; j++) {
+            var el = sections[j];
+            var shouldOpen = !!set[el.getAttribute("data-toc-section")] || el.classList.contains("is-current-section");
+            el.classList.toggle("is-open", shouldOpen);
+            var btn = el.querySelector("[data-toc-section-toggle]");
+            if (btn) btn.setAttribute("aria-expanded", shouldOpen ? "true" : "false");
+            var panel = el.querySelector(".toc__subsections-wrap");
+            if (panel) {
+              if (shouldOpen) panel.removeAttribute("inert");
+              else panel.setAttribute("inert", "");
+            }
+          }
+        }
+
+        var toc = document.getElementById("toc");
+        if (!toc) return;
+        var SCROLL_KEY = "tb-toc-scroll";
+
+        function tocScroller() {
+          function canScroll(node) {
+            if (!node) return false;
+            var oy = window.getComputedStyle(node).overflowY;
+            return (oy === "auto" || oy === "scroll" || oy === "overlay") &&
+              node.scrollHeight > node.clientHeight + 1;
+          }
+          if (canScroll(toc)) return toc;
+          var nodes = toc.querySelectorAll("*");
+          for (var k = 0; k < nodes.length; k++) {
+            if (canScroll(nodes[k])) return nodes[k];
+          }
+          return toc;
+        }
+
+        function saveTocScroll() {
+          var box = tocScroller();
+          if (!box) return;
+          try {
+            sessionStorage.setItem(SCROLL_KEY, JSON.stringify({
+              top: box.scrollTop,
+              id: box.id || "toc"
+            }));
+          } catch (e) {}
+        }
+
+        function restoreTocScroll() {
+          var box = tocScroller();
+          if (!box) return;
+          var saved = null;
+          try {
+            var sraw = sessionStorage.getItem(SCROLL_KEY);
+            saved = sraw ? JSON.parse(sraw) : null;
+          } catch (e) { saved = null; }
+          if (saved && typeof saved.top === "number") {
+            box.scrollTop = saved.top;
+            return;
+          }
+          /* First visit or arrived from outside: only if the current item
+             would be off-screen. Adjust the sidebar scroller only — never
+             the main page (do not use Element.scrollIntoView). */
+          var current = toc.querySelector("[aria-current='page']") ||
+            toc.querySelector("li.is-current") ||
+            toc.querySelector("li.is-current-section");
+          if (!current) return;
+          var s = box.getBoundingClientRect();
+          var r = current.getBoundingClientRect();
+          if (r.top < s.top) box.scrollTop += r.top - s.top;
+          else if (r.bottom > s.bottom) box.scrollTop += r.bottom - s.bottom;
+        }
+
+        restoreTocScroll();
+        toc.addEventListener("click", function (ev) {
+          var a = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
+          if (a && toc.contains(a)) saveTocScroll();
+        }, true);
+        window.addEventListener("pagehide", saveTocScroll);
+      })();
+    </script>
+
+    <div class="main-col">
+      
+
+      <main id="main">
+        
+        <article class="article article--glossary">
+          <h1>Glossary</h1>
+          <p class="lede">Key terms used in the Interactive Lessons. Open a term in the text to see the same definition in a popup.</p>
+<dl class="glossary">
+<div class="glossary__item" id="glossary-magnitude"><dt>magnitude</dt><dd>The magnitude of a vector <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold">v</mi></mrow><annotation encoding="application/x-tex">\vecb{v}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut s-ffc86220a239"></span><span class="mord mathbf s-ed48a4886dc2">v</span></span></span></span>, written <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo fence="true">∥</mo><mi mathvariant="bold">v</mi><mo fence="true">∥</mo></mrow><annotation encoding="application/x-tex">\norm{\vecb{v}}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut s-e38723dcdb08"></span><span class="minner"><span class="mopen delimcenter s-bc85edcced03">∥</span><span class="mord mathbf s-ed48a4886dc2">v</span><span class="mclose delimcenter s-bc85edcced03">∥</span></span></span></span></span>, is its length: the nonnegative distance from its tail to its head. In components it is the square root of the sum of the squares of the components, so <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo fence="true">∥</mo><mo stretchy="false">⟨</mo><mi>a</mi><mo separator="true">,</mo><mi>b</mi><mo stretchy="false">⟩</mo><mo fence="true">∥</mo></mrow><mo>=</mo><msqrt><mrow><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup></mrow></msqrt></mrow><annotation encoding="application/x-tex">\norm{\langle a, b \rangle} = \sqrt{a^2 + b^2}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut s-e38723dcdb08"></span><span class="minner"><span class="mopen delimcenter s-bc85edcced03">∥</span><span class="mopen">⟨</span><span class="mord mathnormal">a</span><span class="mpunct">,</span><span class="mspace s-63260da07ec7"></span><span class="mord mathnormal">b</span><span class="mclose">⟩</span><span class="mclose delimcenter s-bc85edcced03">∥</span></span><span class="mspace s-0118eec4610a"></span><span class="mrel">=</span><span class="mspace s-0118eec4610a"></span></span><span class="base"><span class="strut s-ed64dfbfd034"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist s-b57806b035a8"><span class="svg-align s-673d5d2523ae"><span class="pstrut s-8bb2fb96714c"></span><span class="mord s-c63e44b4e269"><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist s-ff3ae1a939ad"><span class="s-793a1172ba89"><span class="pstrut s-c3185394a9e6"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace s-1a8b3ea06c1b"></span><span class="mbin">+</span><span class="mspace s-1a8b3ea06c1b"></span><span class="mord"><span class="mord mathnormal">b</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist s-ff3ae1a939ad"><span class="s-793a1172ba89"><span class="pstrut s-c3185394a9e6"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span><span class="s-a1c972a1da12"><span class="pstrut s-8bb2fb96714c"></span><span class="hide-tail s-f97bd4ea6683"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist s-4cfcfdd2c4eb"><span></span></span></span></span></span></span></span></span> in the plane and <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo fence="true">∥</mo><mo stretchy="false">⟨</mo><mi>a</mi><mo separator="true">,</mo><mi>b</mi><mo separator="true">,</mo><mi>c</mi><mo stretchy="false">⟩</mo><mo fence="true">∥</mo></mrow><mo>=</mo><msqrt><mrow><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup><mo>+</mo><msup><mi>c</mi><mn>2</mn></msup></mrow></msqrt></mrow><annotation encoding="application/x-tex">\norm{\langle a, b, c \rangle} = \sqrt{a^2 + b^2 + c^2}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut s-e38723dcdb08"></span><span class="minner"><span class="mopen delimcenter s-bc85edcced03">∥</span><span class="mopen">⟨</span><span class="mord mathnormal">a</span><span class="mpunct">,</span><span class="mspace s-63260da07ec7"></span><span class="mord mathnormal">b</span><span class="mpunct">,</span><span class="mspace s-63260da07ec7"></span><span class="mord mathnormal">c</span><span class="mclose">⟩</span><span class="mclose delimcenter s-bc85edcced03">∥</span></span><span class="mspace s-0118eec4610a"></span><span class="mrel">=</span><span class="mspace s-0118eec4610a"></span></span><span class="base"><span class="strut s-ed64dfbfd034"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist s-b57806b035a8"><span class="svg-align s-673d5d2523ae"><span class="pstrut s-8bb2fb96714c"></span><span class="mord s-c63e44b4e269"><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist s-ff3ae1a939ad"><span class="s-793a1172ba89"><span class="pstrut s-c3185394a9e6"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace s-1a8b3ea06c1b"></span><span class="mbin">+</span><span class="mspace s-1a8b3ea06c1b"></span><span class="mord"><span class="mord mathnormal">b</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist s-ff3ae1a939ad"><span class="s-793a1172ba89"><span class="pstrut s-c3185394a9e6"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace s-1a8b3ea06c1b"></span><span class="mbin">+</span><span class="mspace s-1a8b3ea06c1b"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist s-ff3ae1a939ad"><span class="s-793a1172ba89"><span class="pstrut s-c3185394a9e6"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span><span class="s-a1c972a1da12"><span class="pstrut s-8bb2fb96714c"></span><span class="hide-tail s-f97bd4ea6683"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist s-4cfcfdd2c4eb"><span></span></span></span></span></span></span></span></span> in space.</dd></div>
+<div class="glossary__item" id="glossary-unit-vector"><dt>unit vector</dt><dd>A unit vector is a vector whose magnitude is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn></mrow><annotation encoding="application/x-tex">1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut s-f1b7efdb0b88"></span><span class="mord">1</span></span></span></span>. If <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold">v</mi></mrow><annotation encoding="application/x-tex">\vecb{v}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut s-ffc86220a239"></span><span class="mord mathbf s-ed48a4886dc2">v</span></span></span></span> is not the zero vector, then <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold">v</mi><mi mathvariant="normal">/</mi><mrow><mo fence="true">∥</mo><mi mathvariant="bold">v</mi><mo fence="true">∥</mo></mrow></mrow><annotation encoding="application/x-tex">\vecb{v}/\norm{\vecb{v}}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut s-e38723dcdb08"></span><span class="mord mathbf s-ed48a4886dc2">v</span><span class="mord">/</span><span class="mspace s-63260da07ec7"></span><span class="minner"><span class="mopen delimcenter s-bc85edcced03">∥</span><span class="mord mathbf s-ed48a4886dc2">v</span><span class="mclose delimcenter s-bc85edcced03">∥</span></span></span></span></span> is the unit vector pointing in the same direction as <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold">v</mi></mrow><annotation encoding="application/x-tex">\vecb{v}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut s-ffc86220a239"></span><span class="mord mathbf s-ed48a4886dc2">v</span></span></span></span>.</dd></div>
+<div class="glossary__item" id="glossary-dot-product"><dt>dot product</dt><dd>The dot product of <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold">u</mi><mo>=</mo><mo stretchy="false">⟨</mo><msub><mi>u</mi><mn>1</mn></msub><mo separator="true">,</mo><msub><mi>u</mi><mn>2</mn></msub><mo separator="true">,</mo><msub><mi>u</mi><mn>3</mn></msub><mo stretchy="false">⟩</mo></mrow><annotation encoding="application/x-tex">\vecb{u} = \langle u_1, u_2, u_3 \rangle</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut s-ffc86220a239"></span><span class="mord mathbf">u</span><span class="mspace s-0118eec4610a"></span><span class="mrel">=</span><span class="mspace s-0118eec4610a"></span></span><span class="base"><span class="strut s-e38723dcdb08"></span><span class="mopen">⟨</span><span class="mord"><span class="mord mathnormal">u</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist s-6bbd01a8461d"><span class="s-2edfe3de69bd"><span class="pstrut s-c3185394a9e6"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist s-93958811ac68"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace s-63260da07ec7"></span><span class="mord"><span class="mord mathnormal">u</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist s-6bbd01a8461d"><span class="s-2edfe3de69bd"><span class="pstrut s-c3185394a9e6"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist s-93958811ac68"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace s-63260da07ec7"></span><span class="mord"><span class="mord mathnormal">u</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist s-6bbd01a8461d"><span class="s-2edfe3de69bd"><span class="pstrut s-c3185394a9e6"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist s-93958811ac68"><span></span></span></span></span></span></span><span class="mclose">⟩</span></span></span></span> and <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold">v</mi><mo>=</mo><mo stretchy="false">⟨</mo><msub><mi>v</mi><mn>1</mn></msub><mo separator="true">,</mo><msub><mi>v</mi><mn>2</mn></msub><mo separator="true">,</mo><msub><mi>v</mi><mn>3</mn></msub><mo stretchy="false">⟩</mo></mrow><annotation encoding="application/x-tex">\vecb{v} = \langle v_1, v_2, v_3 \rangle</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut s-ffc86220a239"></span><span class="mord mathbf s-ed48a4886dc2">v</span><span class="mspace s-0118eec4610a"></span><span class="mrel">=</span><span class="mspace s-0118eec4610a"></span></span><span class="base"><span class="strut s-e38723dcdb08"></span><span class="mopen">⟨</span><span class="mord"><span class="mord mathnormal s-9cf13c0a0888">v</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist s-6bbd01a8461d"><span class="s-dddb60b94f6b"><span class="pstrut s-c3185394a9e6"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist s-93958811ac68"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace s-63260da07ec7"></span><span class="mord"><span class="mord mathnormal s-9cf13c0a0888">v</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist s-6bbd01a8461d"><span class="s-dddb60b94f6b"><span class="pstrut s-c3185394a9e6"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist s-93958811ac68"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace s-63260da07ec7"></span><span class="mord"><span class="mord mathnormal s-9cf13c0a0888">v</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist s-6bbd01a8461d"><span class="s-dddb60b94f6b"><span class="pstrut s-c3185394a9e6"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist s-93958811ac68"><span></span></span></span></span></span></span><span class="mclose">⟩</span></span></span></span> is the number <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mn>1</mn></msub><msub><mi>v</mi><mn>1</mn></msub><mo>+</mo><msub><mi>u</mi><mn>2</mn></msub><msub><mi>v</mi><mn>2</mn></msub><mo>+</mo><msub><mi>u</mi><mn>3</mn></msub><msub><mi>v</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">u_1 v_1 + u_2 v_2 + u_3 v_3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut s-3e84c13ea611"></span><span class="mord"><span class="mord mathnormal">u</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist s-6bbd01a8461d"><span class="s-2edfe3de69bd"><span class="pstrut s-c3185394a9e6"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist s-93958811ac68"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal s-9cf13c0a0888">v</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist s-6bbd01a8461d"><span class="s-dddb60b94f6b"><span class="pstrut s-c3185394a9e6"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist s-93958811ac68"><span></span></span></span></span></span></span><span class="mspace s-1a8b3ea06c1b"></span><span class="mbin">+</span><span class="mspace s-1a8b3ea06c1b"></span></span><span class="base"><span class="strut s-3e84c13ea611"></span><span class="mord"><span class="mord mathnormal">u</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist s-6bbd01a8461d"><span class="s-2edfe3de69bd"><span class="pstrut s-c3185394a9e6"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist s-93958811ac68"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal s-9cf13c0a0888">v</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist s-6bbd01a8461d"><span class="s-dddb60b94f6b"><span class="pstrut s-c3185394a9e6"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist s-93958811ac68"><span></span></span></span></span></span></span><span class="mspace s-1a8b3ea06c1b"></span><span class="mbin">+</span><span class="mspace s-1a8b3ea06c1b"></span></span><span class="base"><span class="strut s-b837efc1226a"></span><span class="mord"><span class="mord mathnormal">u</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist s-6bbd01a8461d"><span class="s-2edfe3de69bd"><span class="pstrut s-c3185394a9e6"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist s-93958811ac68"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal s-9cf13c0a0888">v</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist s-6bbd01a8461d"><span class="s-dddb60b94f6b"><span class="pstrut s-c3185394a9e6"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist s-93958811ac68"><span></span></span></span></span></span></span></span></span></span>. It is a scalar, not a vector.</dd></div>
+<div class="glossary__item" id="glossary-component"><dt>component</dt><dd>A component of a vector is one of the numbers in its ordered list, telling how far the vector reaches along one coordinate direction. A vector <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">⟨</mo><mi>a</mi><mo separator="true">,</mo><mi>b</mi><mo stretchy="false">⟩</mo></mrow><annotation encoding="application/x-tex">\langle a, b \rangle</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut s-e38723dcdb08"></span><span class="mopen">⟨</span><span class="mord mathnormal">a</span><span class="mpunct">,</span><span class="mspace s-63260da07ec7"></span><span class="mord mathnormal">b</span><span class="mclose">⟩</span></span></span></span> in the plane has two components, and a vector <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">⟨</mo><mi>a</mi><mo separator="true">,</mo><mi>b</mi><mo separator="true">,</mo><mi>c</mi><mo stretchy="false">⟩</mo></mrow><annotation encoding="application/x-tex">\langle a, b, c \rangle</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut s-e38723dcdb08"></span><span class="mopen">⟨</span><span class="mord mathnormal">a</span><span class="mpunct">,</span><span class="mspace s-63260da07ec7"></span><span class="mord mathnormal">b</span><span class="mpunct">,</span><span class="mspace s-63260da07ec7"></span><span class="mord mathnormal">c</span><span class="mclose">⟩</span></span></span></span> in space has three.</dd></div>
+<div class="glossary__item" id="glossary-scalar"><dt>scalar</dt><dd>A quantity described completely by a single real number, such as a mass, a temperature, or a length of time.</dd></div>
+<div class="glossary__item" id="glossary-vector"><dt>vector</dt><dd>A quantity that has both a size (its magnitude) and a direction, pictured as an arrow from an initial point to a terminal point.</dd></div>
+<div class="glossary__item" id="glossary-initial-point"><dt>initial point</dt><dd>The point where the arrow representing a vector begins; also called the tail. For <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mrow><mi>P</mi><mi>Q</mi></mrow><mo stretchy="true">→</mo></mover></mrow><annotation encoding="application/x-tex">\overrightarrow{PQ}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut s-cb78116fdd39"></span><span class="mord accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist s-a0be1d7b8f82"><span class="s-673d5d2523ae"><span class="pstrut s-8bb2fb96714c"></span><span class="mord"><span class="mord mathnormal s-b71d61610fc0">P</span><span class="mord mathnormal">Q</span></span></span><span class="svg-align s-0e11d140a485"><span class="pstrut s-8bb2fb96714c"></span><span class="hide-tail s-fff11667e98d"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="0.522em" viewBox="0 0 400000 522" preserveAspectRatio="xMaxYMin slice"><path d="M0 241v40h399891c-47.3 35.3-84 78-110 128
+-16.7 32-27.7 63.7-33 95 0 1.3-.2 2.7-.5 4-.3 1.3-.5 2.3-.5 3 0 7.3 6.7 11 20
+ 11 8 0 13.2-.8 15.5-2.5 2.3-1.7 4.2-5.5 5.5-11.5 2-13.3 5.7-27 11-41 14.7-44.7
+ 39-84.5 73-119.5s73.7-60.2 119-75.5c6-2 9-5.7 9-11s-3-9-9-11c-45.3-15.3-85
+-40.5-119-75.5s-58.3-74.8-73-119.5c-4.7-14-8.3-27.3-11-40-1.3-6.7-3.2-10.8-5.5
+-12.5-2.3-1.7-7.5-2.5-15.5-2.5-14 0-21 3.7-21 11 0 2 2 10.3 6 25 20.7 83.3 67
+ 151.7 139 205zm0 0v40h399900v-40z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist s-29f06d4367f5"><span></span></span></span></span></span></span></span></span> it is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi></mrow><annotation encoding="application/x-tex">P</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut s-f34b7f4b8c54"></span><span class="mord mathnormal s-b71d61610fc0">P</span></span></span></span>.</dd></div>
+<div class="glossary__item" id="glossary-terminal-point"><dt>terminal point</dt><dd>The point where the arrow representing a vector ends, at the arrowhead; also called the head. For <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mrow><mi>P</mi><mi>Q</mi></mrow><mo stretchy="true">→</mo></mover></mrow><annotation encoding="application/x-tex">\overrightarrow{PQ}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut s-cb78116fdd39"></span><span class="mord accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist s-a0be1d7b8f82"><span class="s-673d5d2523ae"><span class="pstrut s-8bb2fb96714c"></span><span class="mord"><span class="mord mathnormal s-b71d61610fc0">P</span><span class="mord mathnormal">Q</span></span></span><span class="svg-align s-0e11d140a485"><span class="pstrut s-8bb2fb96714c"></span><span class="hide-tail s-fff11667e98d"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="0.522em" viewBox="0 0 400000 522" preserveAspectRatio="xMaxYMin slice"><path d="M0 241v40h399891c-47.3 35.3-84 78-110 128
+-16.7 32-27.7 63.7-33 95 0 1.3-.2 2.7-.5 4-.3 1.3-.5 2.3-.5 3 0 7.3 6.7 11 20
+ 11 8 0 13.2-.8 15.5-2.5 2.3-1.7 4.2-5.5 5.5-11.5 2-13.3 5.7-27 11-41 14.7-44.7
+ 39-84.5 73-119.5s73.7-60.2 119-75.5c6-2 9-5.7 9-11s-3-9-9-11c-45.3-15.3-85
+-40.5-119-75.5s-58.3-74.8-73-119.5c-4.7-14-8.3-27.3-11-40-1.3-6.7-3.2-10.8-5.5
+-12.5-2.3-1.7-7.5-2.5-15.5-2.5-14 0-21 3.7-21 11 0 2 2 10.3 6 25 20.7 83.3 67
+ 151.7 139 205zm0 0v40h399900v-40z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist s-29f06d4367f5"><span></span></span></span></span></span></span></span></span> it is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi></mrow><annotation encoding="application/x-tex">Q</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut s-3d01e257d677"></span><span class="mord mathnormal">Q</span></span></span></span>.</dd></div>
+<div class="glossary__item" id="glossary-equal-vectors"><dt>equal vectors</dt><dd>Vectors whose arrows can be slid onto one another by a translation, with no turning or stretching; equality depends only on length and direction, never on location.</dd></div>
+<div class="glossary__item" id="glossary-zero-vector"><dt>zero vector</dt><dd>The vector <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn mathvariant="bold">0</mn></mrow><annotation encoding="application/x-tex">\vecb{0}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut s-f1b7efdb0b88"></span><span class="mord mathbf">0</span></span></span></span> of magnitude zero, whose initial and terminal points coincide; it has no particular direction. In the plane, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn mathvariant="bold">0</mn><mo>=</mo><mo stretchy="false">⟨</mo><mn>0</mn><mo separator="true">,</mo><mn>0</mn><mo stretchy="false">⟩</mo></mrow><annotation encoding="application/x-tex">\vecb{0} = \langle 0, 0 \rangle</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut s-f1b7efdb0b88"></span><span class="mord mathbf">0</span><span class="mspace s-0118eec4610a"></span><span class="mrel">=</span><span class="mspace s-0118eec4610a"></span></span><span class="base"><span class="strut s-e38723dcdb08"></span><span class="mopen">⟨</span><span class="mord">0</span><span class="mpunct">,</span><span class="mspace s-63260da07ec7"></span><span class="mord">0</span><span class="mclose">⟩</span></span></span></span>.</dd></div>
+<div class="glossary__item" id="glossary-scalar-multiple"><dt>scalar multiple</dt><dd>The vector <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mi mathvariant="bold">v</mi></mrow><annotation encoding="application/x-tex">c\vecb{v}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut s-ffc86220a239"></span><span class="mord mathnormal">c</span><span class="mord mathbf s-ed48a4886dc2">v</span></span></span></span> whose length is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo fence="true">∣</mo><mi>c</mi><mo fence="true">∣</mo></mrow><annotation encoding="application/x-tex">\abs{c}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut s-e38723dcdb08"></span><span class="minner"><span class="mopen delimcenter s-bc85edcced03">∣</span><span class="mord mathnormal">c</span><span class="mclose delimcenter s-bc85edcced03">∣</span></span></span></span></span> times the length of <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold">v</mi></mrow><annotation encoding="application/x-tex">\vecb{v}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut s-ffc86220a239"></span><span class="mord mathbf s-ed48a4886dc2">v</span></span></span></span>, pointing the same way as <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold">v</mi></mrow><annotation encoding="application/x-tex">\vecb{v}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut s-ffc86220a239"></span><span class="mord mathbf s-ed48a4886dc2">v</span></span></span></span> when <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">c &gt; 0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut s-ac3251706020"></span><span class="mord mathnormal">c</span><span class="mspace s-0118eec4610a"></span><span class="mrel">&gt;</span><span class="mspace s-0118eec4610a"></span></span><span class="base"><span class="strut s-f1b7efdb0b88"></span><span class="mord">0</span></span></span></span> and the opposite way when <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">c &lt; 0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut s-ac3251706020"></span><span class="mord mathnormal">c</span><span class="mspace s-0118eec4610a"></span><span class="mrel">&lt;</span><span class="mspace s-0118eec4610a"></span></span><span class="base"><span class="strut s-f1b7efdb0b88"></span><span class="mord">0</span></span></span></span>.</dd></div>
+<div class="glossary__item" id="glossary-negative-of-a-vector"><dt>negative of a vector</dt><dd>The vector <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mi mathvariant="bold">v</mi><mo>=</mo><mo stretchy="false">(</mo><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mi mathvariant="bold">v</mi></mrow><annotation encoding="application/x-tex">-\vecb{v} = (-1)\vecb{v}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut s-8f08dd8b283a"></span><span class="mord">−</span><span class="mord mathbf s-ed48a4886dc2">v</span><span class="mspace s-0118eec4610a"></span><span class="mrel">=</span><span class="mspace s-0118eec4610a"></span></span><span class="base"><span class="strut s-e38723dcdb08"></span><span class="mopen">(</span><span class="mord">−</span><span class="mord">1</span><span class="mclose">)</span><span class="mord mathbf s-ed48a4886dc2">v</span></span></span></span>, which has the same length as <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold">v</mi></mrow><annotation encoding="application/x-tex">\vecb{v}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut s-ffc86220a239"></span><span class="mord mathbf s-ed48a4886dc2">v</span></span></span></span> but points in the opposite direction.</dd></div>
+<div class="glossary__item" id="glossary-parallel-vectors"><dt>parallel vectors</dt><dd>Vectors related by scaling: <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold">u</mi><mo>=</mo><mi>c</mi><mi mathvariant="bold">v</mi></mrow><annotation encoding="application/x-tex">\vecb{u} = c\vecb{v}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut s-ffc86220a239"></span><span class="mord mathbf">u</span><span class="mspace s-0118eec4610a"></span><span class="mrel">=</span><span class="mspace s-0118eec4610a"></span></span><span class="base"><span class="strut s-ffc86220a239"></span><span class="mord mathnormal">c</span><span class="mord mathbf s-ed48a4886dc2">v</span></span></span></span> or <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold">v</mi><mo>=</mo><mi>c</mi><mi mathvariant="bold">u</mi></mrow><annotation encoding="application/x-tex">\vecb{v} = c\vecb{u}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut s-ffc86220a239"></span><span class="mord mathbf s-ed48a4886dc2">v</span><span class="mspace s-0118eec4610a"></span><span class="mrel">=</span><span class="mspace s-0118eec4610a"></span></span><span class="base"><span class="strut s-ffc86220a239"></span><span class="mord mathnormal">c</span><span class="mord mathbf">u</span></span></span></span> for some real number <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut s-20602486622c"></span><span class="mord mathnormal">c</span></span></span></span>. Their arrows run in the same or opposite directions, and the zero vector counts as parallel to every vector.</dd></div>
+<div class="glossary__item" id="glossary-vector-sum"><dt>vector sum</dt><dd>The single move <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold">u</mi><mo>+</mo><mi mathvariant="bold">v</mi></mrow><annotation encoding="application/x-tex">\vecb{u} + \vecb{v}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut s-8f08dd8b283a"></span><span class="mord mathbf">u</span><span class="mspace s-1a8b3ea06c1b"></span><span class="mbin">+</span><span class="mspace s-1a8b3ea06c1b"></span></span><span class="base"><span class="strut s-ffc86220a239"></span><span class="mord mathbf s-ed48a4886dc2">v</span></span></span></span> equivalent to making the move <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold">u</mi></mrow><annotation encoding="application/x-tex">\vecb{u}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut s-ffc86220a239"></span><span class="mord mathbf">u</span></span></span></span> and then the move <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold">v</mi></mrow><annotation encoding="application/x-tex">\vecb{v}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut s-ffc86220a239"></span><span class="mord mathbf s-ed48a4886dc2">v</span></span></span></span>: if <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold">u</mi><mo>=</mo><mover accent="true"><mrow><mi>A</mi><mi>B</mi></mrow><mo stretchy="true">→</mo></mover></mrow><annotation encoding="application/x-tex">\vecb{u} = \overrightarrow{AB}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut s-ffc86220a239"></span><span class="mord mathbf">u</span><span class="mspace s-0118eec4610a"></span><span class="mrel">=</span><span class="mspace s-0118eec4610a"></span></span><span class="base"><span class="strut s-a0be1d7b8f82"></span><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist s-a0be1d7b8f82"><span class="s-673d5d2523ae"><span class="pstrut s-8bb2fb96714c"></span><span class="mord"><span class="mord mathnormal">A</span><span class="mord mathnormal s-c96388e5adc7">B</span></span></span><span class="svg-align s-0e11d140a485"><span class="pstrut s-8bb2fb96714c"></span><span class="hide-tail s-fff11667e98d"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="0.522em" viewBox="0 0 400000 522" preserveAspectRatio="xMaxYMin slice"><path d="M0 241v40h399891c-47.3 35.3-84 78-110 128
+-16.7 32-27.7 63.7-33 95 0 1.3-.2 2.7-.5 4-.3 1.3-.5 2.3-.5 3 0 7.3 6.7 11 20
+ 11 8 0 13.2-.8 15.5-2.5 2.3-1.7 4.2-5.5 5.5-11.5 2-13.3 5.7-27 11-41 14.7-44.7
+ 39-84.5 73-119.5s73.7-60.2 119-75.5c6-2 9-5.7 9-11s-3-9-9-11c-45.3-15.3-85
+-40.5-119-75.5s-58.3-74.8-73-119.5c-4.7-14-8.3-27.3-11-40-1.3-6.7-3.2-10.8-5.5
+-12.5-2.3-1.7-7.5-2.5-15.5-2.5-14 0-21 3.7-21 11 0 2 2 10.3 6 25 20.7 83.3 67
+ 151.7 139 205zm0 0v40h399900v-40z"/></svg></span></span></span></span></span></span></span></span></span> and <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold">v</mi><mo>=</mo><mover accent="true"><mrow><mi>B</mi><mi>C</mi></mrow><mo stretchy="true">→</mo></mover></mrow><annotation encoding="application/x-tex">\vecb{v} = \overrightarrow{BC}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut s-ffc86220a239"></span><span class="mord mathbf s-ed48a4886dc2">v</span><span class="mspace s-0118eec4610a"></span><span class="mrel">=</span><span class="mspace s-0118eec4610a"></span></span><span class="base"><span class="strut s-a0be1d7b8f82"></span><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist s-a0be1d7b8f82"><span class="s-673d5d2523ae"><span class="pstrut s-8bb2fb96714c"></span><span class="mord"><span class="mord mathnormal s-c96388e5adc7">B</span><span class="mord mathnormal s-04d858ffb8db">C</span></span></span><span class="svg-align s-0e11d140a485"><span class="pstrut s-8bb2fb96714c"></span><span class="hide-tail s-fff11667e98d"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="0.522em" viewBox="0 0 400000 522" preserveAspectRatio="xMaxYMin slice"><path d="M0 241v40h399891c-47.3 35.3-84 78-110 128
+-16.7 32-27.7 63.7-33 95 0 1.3-.2 2.7-.5 4-.3 1.3-.5 2.3-.5 3 0 7.3 6.7 11 20
+ 11 8 0 13.2-.8 15.5-2.5 2.3-1.7 4.2-5.5 5.5-11.5 2-13.3 5.7-27 11-41 14.7-44.7
+ 39-84.5 73-119.5s73.7-60.2 119-75.5c6-2 9-5.7 9-11s-3-9-9-11c-45.3-15.3-85
+-40.5-119-75.5s-58.3-74.8-73-119.5c-4.7-14-8.3-27.3-11-40-1.3-6.7-3.2-10.8-5.5
+-12.5-2.3-1.7-7.5-2.5-15.5-2.5-14 0-21 3.7-21 11 0 2 2 10.3 6 25 20.7 83.3 67
+ 151.7 139 205zm0 0v40h399900v-40z"/></svg></span></span></span></span></span></span></span></span></span>, then <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold">u</mi><mo>+</mo><mi mathvariant="bold">v</mi><mo>=</mo><mover accent="true"><mrow><mi>A</mi><mi>C</mi></mrow><mo stretchy="true">→</mo></mover></mrow><annotation encoding="application/x-tex">\vecb{u} + \vecb{v} = \overrightarrow{AC}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut s-8f08dd8b283a"></span><span class="mord mathbf">u</span><span class="mspace s-1a8b3ea06c1b"></span><span class="mbin">+</span><span class="mspace s-1a8b3ea06c1b"></span></span><span class="base"><span class="strut s-ffc86220a239"></span><span class="mord mathbf s-ed48a4886dc2">v</span><span class="mspace s-0118eec4610a"></span><span class="mrel">=</span><span class="mspace s-0118eec4610a"></span></span><span class="base"><span class="strut s-a0be1d7b8f82"></span><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist s-a0be1d7b8f82"><span class="s-673d5d2523ae"><span class="pstrut s-8bb2fb96714c"></span><span class="mord"><span class="mord mathnormal">A</span><span class="mord mathnormal s-04d858ffb8db">C</span></span></span><span class="svg-align s-0e11d140a485"><span class="pstrut s-8bb2fb96714c"></span><span class="hide-tail s-fff11667e98d"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="0.522em" viewBox="0 0 400000 522" preserveAspectRatio="xMaxYMin slice"><path d="M0 241v40h399891c-47.3 35.3-84 78-110 128
+-16.7 32-27.7 63.7-33 95 0 1.3-.2 2.7-.5 4-.3 1.3-.5 2.3-.5 3 0 7.3 6.7 11 20
+ 11 8 0 13.2-.8 15.5-2.5 2.3-1.7 4.2-5.5 5.5-11.5 2-13.3 5.7-27 11-41 14.7-44.7
+ 39-84.5 73-119.5s73.7-60.2 119-75.5c6-2 9-5.7 9-11s-3-9-9-11c-45.3-15.3-85
+-40.5-119-75.5s-58.3-74.8-73-119.5c-4.7-14-8.3-27.3-11-40-1.3-6.7-3.2-10.8-5.5
+-12.5-2.3-1.7-7.5-2.5-15.5-2.5-14 0-21 3.7-21 11 0 2 2 10.3 6 25 20.7 83.3 67
+ 151.7 139 205zm0 0v40h399900v-40z"/></svg></span></span></span></span></span></span></span></span></span>. In components, corresponding entries are added.</dd></div>
+<div class="glossary__item" id="glossary-triangle-rule"><dt>triangle rule</dt><dd>Adding vectors by chaining them as successive moves: go from <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut s-f34b7f4b8c54"></span><span class="mord mathnormal">A</span></span></span></span> to <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi></mrow><annotation encoding="application/x-tex">B</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut s-f34b7f4b8c54"></span><span class="mord mathnormal s-c96388e5adc7">B</span></span></span></span> by the first vector and from <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi></mrow><annotation encoding="application/x-tex">B</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut s-f34b7f4b8c54"></span><span class="mord mathnormal s-c96388e5adc7">B</span></span></span></span> to <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi></mrow><annotation encoding="application/x-tex">C</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut s-f34b7f4b8c54"></span><span class="mord mathnormal s-04d858ffb8db">C</span></span></span></span> by the second; the sum is the direct move from <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut s-f34b7f4b8c54"></span><span class="mord mathnormal">A</span></span></span></span> to <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi></mrow><annotation encoding="application/x-tex">C</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut s-f34b7f4b8c54"></span><span class="mord mathnormal s-04d858ffb8db">C</span></span></span></span>, and the three arrows form a triangle.</dd></div>
+<div class="glossary__item" id="glossary-parallelogram-rule"><dt>parallelogram rule</dt><dd>A construction of <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold">u</mi><mo>+</mo><mi mathvariant="bold">v</mi></mrow><annotation encoding="application/x-tex">\vecb{u} + \vecb{v}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut s-8f08dd8b283a"></span><span class="mord mathbf">u</span><span class="mspace s-1a8b3ea06c1b"></span><span class="mbin">+</span><span class="mspace s-1a8b3ea06c1b"></span></span><span class="base"><span class="strut s-ffc86220a239"></span><span class="mord mathbf s-ed48a4886dc2">v</span></span></span></span>: draw both vectors from a common tail, complete the parallelogram, and take the diagonal leaving the common tail.</dd></div>
+<div class="glossary__item" id="glossary-vector-difference"><dt>vector difference</dt><dd>The vector <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold">u</mi><mo>−</mo><mi mathvariant="bold">v</mi><mo>=</mo><mi mathvariant="bold">u</mi><mo>+</mo><mo stretchy="false">(</mo><mo>−</mo><mi mathvariant="bold">v</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\vecb{u} - \vecb{v} = \vecb{u} + (-\vecb{v})</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut s-8f08dd8b283a"></span><span class="mord mathbf">u</span><span class="mspace s-1a8b3ea06c1b"></span><span class="mbin">−</span><span class="mspace s-1a8b3ea06c1b"></span></span><span class="base"><span class="strut s-ffc86220a239"></span><span class="mord mathbf s-ed48a4886dc2">v</span><span class="mspace s-0118eec4610a"></span><span class="mrel">=</span><span class="mspace s-0118eec4610a"></span></span><span class="base"><span class="strut s-8f08dd8b283a"></span><span class="mord mathbf">u</span><span class="mspace s-1a8b3ea06c1b"></span><span class="mbin">+</span><span class="mspace s-1a8b3ea06c1b"></span></span><span class="base"><span class="strut s-e38723dcdb08"></span><span class="mopen">(</span><span class="mord">−</span><span class="mord mathbf s-ed48a4886dc2">v</span><span class="mclose">)</span></span></span></span>. Drawn tail to tail, it runs from the head of <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold">v</mi></mrow><annotation encoding="application/x-tex">\vecb{v}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut s-ffc86220a239"></span><span class="mord mathbf s-ed48a4886dc2">v</span></span></span></span> to the head of <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold">u</mi></mrow><annotation encoding="application/x-tex">\vecb{u}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut s-ffc86220a239"></span><span class="mord mathbf">u</span></span></span></span>.</dd></div>
+<div class="glossary__item" id="glossary-standard-position"><dt>standard position</dt><dd>The placement of a vector with its initial point at the origin.</dd></div>
+<div class="glossary__item" id="glossary-position-vector"><dt>position vector</dt><dd>The vector in standard position whose head is a given point; the position vector of the point <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>a</mi><mo separator="true">,</mo><mi>b</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(a, b)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut s-e38723dcdb08"></span><span class="mopen">(</span><span class="mord mathnormal">a</span><span class="mpunct">,</span><span class="mspace s-63260da07ec7"></span><span class="mord mathnormal">b</span><span class="mclose">)</span></span></span></span> is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">⟨</mo><mi>a</mi><mo separator="true">,</mo><mi>b</mi><mo stretchy="false">⟩</mo></mrow><annotation encoding="application/x-tex">\langle a, b \rangle</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut s-e38723dcdb08"></span><span class="mopen">⟨</span><span class="mord mathnormal">a</span><span class="mpunct">,</span><span class="mspace s-63260da07ec7"></span><span class="mord mathnormal">b</span><span class="mclose">⟩</span></span></span></span>.</dd></div>
+<div class="glossary__item" id="glossary-component-form"><dt>component form</dt><dd>The description of a vector by its displacements along the coordinate axes, written <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">⟨</mo><mi>a</mi><mo separator="true">,</mo><mi>b</mi><mo stretchy="false">⟩</mo></mrow><annotation encoding="application/x-tex">\langle a, b \rangle</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut s-e38723dcdb08"></span><span class="mopen">⟨</span><span class="mord mathnormal">a</span><span class="mpunct">,</span><span class="mspace s-63260da07ec7"></span><span class="mord mathnormal">b</span><span class="mclose">⟩</span></span></span></span> in the plane.</dd></div>
+<div class="glossary__item" id="glossary-standard-unit-vectors"><dt>standard unit vectors</dt><dd>In the plane, the vectors <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold">i</mi><mo>=</mo><mo stretchy="false">⟨</mo><mn>1</mn><mo separator="true">,</mo><mn>0</mn><mo stretchy="false">⟩</mo></mrow><annotation encoding="application/x-tex">\vecb{i} = \langle 1, 0 \rangle</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut s-7cc7208a25a3"></span><span class="mord mathbf">i</span><span class="mspace s-0118eec4610a"></span><span class="mrel">=</span><span class="mspace s-0118eec4610a"></span></span><span class="base"><span class="strut s-e38723dcdb08"></span><span class="mopen">⟨</span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace s-63260da07ec7"></span><span class="mord">0</span><span class="mclose">⟩</span></span></span></span> and <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold">j</mi><mo>=</mo><mo stretchy="false">⟨</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">⟩</mo></mrow><annotation encoding="application/x-tex">\vecb{j} = \langle 0, 1 \rangle</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut s-efb24f9a270d"></span><span class="mord mathbf">j</span><span class="mspace s-0118eec4610a"></span><span class="mrel">=</span><span class="mspace s-0118eec4610a"></span></span><span class="base"><span class="strut s-e38723dcdb08"></span><span class="mopen">⟨</span><span class="mord">0</span><span class="mpunct">,</span><span class="mspace s-63260da07ec7"></span><span class="mord">1</span><span class="mclose">⟩</span></span></span></span>, which let any vector be written as <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">⟨</mo><mi>a</mi><mo separator="true">,</mo><mi>b</mi><mo stretchy="false">⟩</mo><mo>=</mo><mi>a</mi><mi mathvariant="bold">i</mi><mo>+</mo><mi>b</mi><mi mathvariant="bold">j</mi></mrow><annotation encoding="application/x-tex">\langle a, b \rangle = a\vecb{i} + b\vecb{j}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut s-e38723dcdb08"></span><span class="mopen">⟨</span><span class="mord mathnormal">a</span><span class="mpunct">,</span><span class="mspace s-63260da07ec7"></span><span class="mord mathnormal">b</span><span class="mclose">⟩</span><span class="mspace s-0118eec4610a"></span><span class="mrel">=</span><span class="mspace s-0118eec4610a"></span></span><span class="base"><span class="strut s-a52cb42fd23f"></span><span class="mord mathnormal">a</span><span class="mord mathbf">i</span><span class="mspace s-1a8b3ea06c1b"></span><span class="mbin">+</span><span class="mspace s-1a8b3ea06c1b"></span></span><span class="base"><span class="strut s-efb24f9a270d"></span><span class="mord mathnormal">b</span><span class="mord mathbf">j</span></span></span></span>.</dd></div>
+<div class="glossary__item" id="glossary-normalize"><dt>normalize</dt><dd>To divide a nonzero vector by its own magnitude, producing the unit vector <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold">v</mi><mi mathvariant="normal">/</mi><mrow><mo fence="true">∥</mo><mi mathvariant="bold">v</mi><mo fence="true">∥</mo></mrow></mrow><annotation encoding="application/x-tex">\vecb{v}/\norm{\vecb{v}}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut s-e38723dcdb08"></span><span class="mord mathbf s-ed48a4886dc2">v</span><span class="mord">/</span><span class="mspace s-63260da07ec7"></span><span class="minner"><span class="mopen delimcenter s-bc85edcced03">∥</span><span class="mord mathbf s-ed48a4886dc2">v</span><span class="mclose delimcenter s-bc85edcced03">∥</span></span></span></span></span> with the same direction.</dd></div>
+<div class="glossary__item" id="glossary-direction-angle"><dt>direction angle</dt><dd>For a nonzero vector in the plane, the angle <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi></mrow><annotation encoding="application/x-tex">\theta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut s-7cc7208a25a3"></span><span class="mord mathnormal s-9961793f94a8">θ</span></span></span></span> measured counterclockwise from the positive <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut s-20602486622c"></span><span class="mord mathnormal">x</span></span></span></span>-axis, so that <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold">v</mi><mo>=</mo><mrow><mo fence="true">∥</mo><mi mathvariant="bold">v</mi><mo fence="true">∥</mo></mrow><mo stretchy="false">⟨</mo><mi>cos</mi><mo>⁡</mo><mi>θ</mi><mo separator="true">,</mo><mi>sin</mi><mo>⁡</mo><mi>θ</mi><mo stretchy="false">⟩</mo></mrow><annotation encoding="application/x-tex">\vecb{v} = \norm{\vecb{v}}\langle \cos\theta, \sin\theta \rangle</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut s-ffc86220a239"></span><span class="mord mathbf s-ed48a4886dc2">v</span><span class="mspace s-0118eec4610a"></span><span class="mrel">=</span><span class="mspace s-0118eec4610a"></span></span><span class="base"><span class="strut s-e38723dcdb08"></span><span class="minner"><span class="mopen delimcenter s-bc85edcced03">∥</span><span class="mord mathbf s-ed48a4886dc2">v</span><span class="mclose delimcenter s-bc85edcced03">∥</span></span><span class="mspace s-63260da07ec7"></span><span class="mopen">⟨</span><span class="mop">cos</span><span class="mspace s-63260da07ec7"></span><span class="mord mathnormal s-9961793f94a8">θ</span><span class="mpunct">,</span><span class="mspace s-63260da07ec7"></span><span class="mop">sin</span><span class="mspace s-63260da07ec7"></span><span class="mord mathnormal s-9961793f94a8">θ</span><span class="mclose">⟩</span></span></span></span>.</dd></div>
+<div class="glossary__item" id="glossary-velocity"><dt>velocity</dt><dd>The vector describing how an object moves: its direction is the direction of motion and its magnitude is the speed.</dd></div>
+<div class="glossary__item" id="glossary-speed"><dt>speed</dt><dd>The magnitude of a velocity vector; a scalar that says how fast an object moves but not in which direction.</dd></div>
+<div class="glossary__item" id="glossary-force"><dt>force</dt><dd>A push or pull on an object, modeled as a vector whose magnitude is the strength of the push or pull, measured in newtons.</dd></div>
+<div class="glossary__item" id="glossary-resultant-force"><dt>resultant force</dt><dd>The vector sum of all forces acting on an object; it has the same effect as the individual forces combined.</dd></div>
+<div class="glossary__item" id="glossary-equilibrium"><dt>equilibrium</dt><dd>The state of an object whose resultant force is the zero vector, so the forces on it balance.</dd></div>
+</dl>
+        </article>
+        
+      </main>
+
+      
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p>Interactive Lessons · Calculus III · MATH V21C · Michael McCain, Ventura College</p>
+      <p>A work in progress. Later sections will be added as they are written.</p>
+      
+    </div>
+  </footer>
+
+  <div class="search" id="search" data-search hidden>
+    <div class="search__backdrop" data-search-close></div>
+    <div class="search__dialog" role="dialog" aria-modal="true" aria-labelledby="search-title">
+      <div class="search__head">
+        <h2 class="search__title" id="search-title">Search</h2>
+        <button type="button" class="search__close" data-search-close>Close<span class="search__kbd" aria-hidden="true">Esc</span></button>
+      </div>
+      <div class="search__field">
+        <svg class="search__icon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12.7 12.7 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input class="search__input" id="search-input" data-search-input type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="search-results" aria-activedescendant="" aria-label="Search terms, theorems, and examples" placeholder="Search terms, theorems, examples…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">
+      </div>
+      <p class="search__status" id="search-status" role="status" aria-live="polite" data-search-status></p>
+      <div class="search__body" data-search-body tabindex="-1">
+        <div class="search__hint" data-search-hint>
+          <p class="search__hint-text">Jump to any term, theorem, or example. Try:</p>
+          <p class="search__chips">
+            <button type="button" class="search__chip" data-search-chip="cross product">cross product</button>
+            <button type="button" class="search__chip" data-search-chip="curl">curl</button>
+            <button type="button" class="search__chip" data-search-chip="parametric">parametric</button>
+            <button type="button" class="search__chip" data-search-chip="arc length">arc length</button>
+            <button type="button" class="search__chip" data-search-chip="divergence theorem">divergence theorem</button>
+          </p>
+        </div>
+        <div class="search__results" id="search-results" role="listbox" aria-label="Search results" data-search-results></div>
+      </div>
+      <p class="search__foot" aria-hidden="true"><span><kbd>↑</kbd> <kbd>↓</kbd> move</span> <span><kbd>Enter</kbd> open</span> <span><kbd>Esc</kbd> close</span> <span class="search__foot-key"><kbd>/</kbd> opens search</span></p>
+    </div>
+  </div>
+
+  <script type="application/json" id="tb-tex-macros">{"\\R":"\\mathbb{R}","\\norm":"\\left\\lVert #1\\right\\rVert","\\vecb":"\\mathbf{#1}","\\abs":"\\left\\lvert #1\\right\\rvert"}</script>
+  <script src="./assets/textbook.js"></script>
+  <script src="./assets/search.js" defer data-index="./search-index.json" data-katex="./assets/questions/vendor/katex.mjs"></script>
+  <script type="module" src="./assets/tb-controls.js"></script>
+  <script type="module" src="./assets/tb-questions.js"></script>
+</body>
+</html>
