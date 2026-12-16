@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>1.1 Parametric Equations – Interactive Lessons</title>
+  <link rel="preload" href="fonts/STIXTwoText-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <style>body{margin:0;background:#fff}</style>
+  <script>
+  (function () {
+    var src = "content/01-01-parametric-equations.html";
+    function show(html) {
+      var doc = new DOMParser().parseFromString(html, "text/html");
+      var head = document.head;
+      Array.prototype.forEach.call(doc.head.querySelectorAll("style, link"), function (n) {
+        head.appendChild(document.importNode(n, true));
+      });
+      document.body.className = doc.body.className;
+      if (doc.body.hasAttribute("data-build")) {
+        document.body.setAttribute("data-build", doc.body.getAttribute("data-build"));
+      }
+      var main = document.getElementById("content");
+      /* Solutions are written open, so they show when script does not run. With
+         script, collapse them, as the old site did (a #anchor inside one opens it below). */
+      Array.prototype.forEach.call(doc.querySelectorAll("details.sol-toggle, details.sub-toggle"), function (d) {
+        d.removeAttribute("open");
+      });
+      main.innerHTML = "";
+      Array.prototype.forEach.call(doc.body.childNodes, function (n) {
+        main.appendChild(document.importNode(n, true));
+      });
+      if (location.hash.length > 1) {
+        var id = decodeURIComponent(location.hash.slice(1));
+        var el = document.getElementById(id) || document.getElementsByName(id)[0];
+        if (el) {
+          for (var d = el.parentElement; d; d = d.parentElement) {
+            if (d.tagName === "DETAILS") d.open = true;
+          }
+          el.scrollIntoView();
+        }
+      }
+    }
+    window.addEventListener("hashchange", function () {
+      if (location.hash.length > 1) {
+        var id;
+        try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) { return; }
+        var el = document.getElementById(id);
+        for (var d = el && el.parentElement; d; d = d.parentElement) {
+          if (d.tagName === "DETAILS" && !d.open) { d.open = true; el.scrollIntoView(); }
+        }
+      }
+    });
+    document.addEventListener("click", function (e) {
+      var btn = e.target && e.target.closest ? e.target.closest("[data-sub-all]") : null;
+      if (!btn) return;
+      var open = btn.getAttribute("data-sub-all") === "open";
+      Array.prototype.forEach.call(document.querySelectorAll("details.sub-toggle"), function (d) {
+        d.open = open;
+      });
+    });
+    function load() {
+      fetch(src + "?v=" + Date.now(), { cache: "no-store" })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+        .then(show)
+        .catch(function () {
+          document.getElementById("content").innerHTML =
+            '<p style="font:18px system-ui,sans-serif;padding:1.25rem">This page could not be loaded. <a href="' + src + '">Open it directly.</a></p>';
+        });
+    }
+    load();
+    window.addEventListener("pageshow", function (e) { if (e.persisted) load(); });
+  })();
+  </script>
+</head>
+<body>
+<main id="content"><noscript><p style="font:18px system-ui,sans-serif;padding:1.25rem"><a href="content/01-01-parametric-equations.html">Open this page</a></p></noscript></main>
+</body>
+</html>
